@@ -1,0 +1,6 @@
+{
+  "name": "Học Vui Cùng Ong Vàng - Tự học Toán và Tiếng Việt Lớp 1",
+  "description": "Website trò chơi tương tác học tập phát triển năng lực tự học Toán và Tiếng Việt lớp 1 theo GDPT 2018 - Sáng kiến kinh nghiệm cô Võ Thị Hồng Đào",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

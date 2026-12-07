@@ -1,0 +1,1056 @@
+{
+  "entities": {
+    "School": {
+      "title": "School",
+      "description": "Primary school metadata for grade 1 learning portal.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "province": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "code", "name", "academicYear", "createdAt", "updatedAt"]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "Public non-PII class catalog entry (1/1 to 1/26) for student class selection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "joinCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "studentCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "schoolId", "schoolName", "name", "academicYear", "joinCode", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teacher account profile and status record (strictly PII-isolated; zero passwords or hashes stored).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9._\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["giao_vien", "quan_tri_truong", "quan_tri_chinh"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending", "inactive"]
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "assignedClasses": {
+          "type": "array",
+          "description": "Bounded list of assigned class names (max 30)."
+        },
+        "assignedClassIds": {
+          "type": "array",
+          "description": "Bounded list of assigned class IDs (max 30)."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^https://.*"
+        },
+        "disabledAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "disabledBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "reactivatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "sessionVersion": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "username", "fullName", "role", "status", "schoolId", "schoolName", "assignedClasses", "assignedClassIds", "createdAt", "updatedAt"]
+    },
+    "TeacherAccess": {
+      "title": "TeacherAccess",
+      "description": "Server-authoritative lookup index keyed by sanitized email or teacher UID for O(1) Firestore Security Rules enforcement.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["giao_vien", "quan_tri_truong", "quan_tri_chinh"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending", "inactive"]
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignedClassIds": {
+          "type": "array",
+          "description": "Bounded list of assigned class IDs (max 30)."
+        },
+        "sessionVersion": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["teacherId", "email", "role", "status", "schoolId", "assignedClassIds", "sessionVersion", "updatedAt"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Teacher-assigned learning activity for a specific class.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["math", "vietnamese"]
+        },
+        "gameId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "gameName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "level": {
+          "type": "integer",
+          "enum": [1, 2, 3]
+        },
+        "questionCount": {
+          "type": "integer"
+        },
+        "questionIds": {
+          "type": "array",
+          "description": "Optional explicit list of question IDs (max 50)."
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "allowLateSubmission": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "teacherId", "teacherName", "schoolId", "schoolName", "classId", "className", "title", "subject", "gameId", "gameName", "level", "questionCount", "instructions", "status", "createdAt", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Student submission for a teacher assignment (PII-protected; readable only by Super Admin or assigned active teacher).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignmentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "score": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "convertedScore10": {
+          "type": "number"
+        },
+        "correctFirstTry": {
+          "type": "integer"
+        },
+        "starsEarned": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "isCompleted": {
+          "type": "boolean"
+        },
+        "attemptNumber": {
+          "type": "integer"
+        },
+        "isRetry": {
+          "type": "boolean"
+        },
+        "isLateSubmission": {
+          "type": "boolean"
+        },
+        "firstAttemptScore": {
+          "type": "integer"
+        },
+        "firstAttemptTotalQuestions": {
+          "type": "integer"
+        },
+        "studentAuthUid": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "assignmentId", "studentId", "studentName", "schoolId", "schoolName", "classId", "className", "score", "totalQuestions", "correctFirstTry", "starsEarned", "durationSeconds", "isCompleted", "submittedAt", "createdAt"]
+    },
+    "GameResult": {
+      "title": "GameResult",
+      "description": "Student gameplay result and self-learning evaluation record (PII-protected; readable only by Super Admin, assigned active teacher, or the authenticated student owner).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentAuthUid": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "gameId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "gameName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["math", "vietnamese"]
+        },
+        "semester": {
+          "type": "string",
+          "enum": ["hk1", "hk2"]
+        },
+        "week": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["practice", "test", "assignment"]
+        },
+        "level": {
+          "type": "integer",
+          "enum": [1, 2, 3]
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "correctFirstTry": {
+          "type": "integer"
+        },
+        "totalCorrect": {
+          "type": "integer"
+        },
+        "incorrectCount": {
+          "type": "integer"
+        },
+        "hintsUsed": {
+          "type": "integer"
+        },
+        "retryCount": {
+          "type": "integer"
+        },
+        "questionReplayCount": {
+          "type": "integer"
+        },
+        "starsEarned": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "isCompleted": {
+          "type": "boolean"
+        },
+        "assignmentId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "attemptNumber": {
+          "type": "integer"
+        },
+        "isRetry": {
+          "type": "boolean"
+        },
+        "isLateSubmission": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "teacherEvaluation": {
+          "type": "object",
+          "description": "Teacher self-learning rubric evaluation (only modifiable by active teacher or Super Admin)."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "studentId", "studentName", "schoolId", "schoolName", "classId", "className", "gameId", "gameName", "subject", "mode", "level", "totalQuestions", "correctFirstTry", "totalCorrect", "incorrectCount", "hintsUsed", "retryCount", "questionReplayCount", "durationSeconds", "isCompleted", "timestamp", "createdAt", "updatedAt"]
+    },
+    "CustomQuestion": {
+      "title": "CustomQuestion",
+      "description": "Teacher-approved or AI-assisted custom question for Math or Vietnamese grade 1 games.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gameId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["math", "vietnamese"]
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "week": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "integer",
+          "enum": [1, 2, 3]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 400
+        },
+        "options": {
+          "type": "array",
+          "description": "Multiple choice options (2 to 6 items)."
+        },
+        "correctAnswer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "imageEmoji": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "itemType": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "itemGraphicType": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "validationStatus": {
+          "type": "string",
+          "enum": ["valid", "needs_review"]
+        },
+        "validationNotes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "isOriginal": {
+          "type": "boolean"
+        },
+        "isCustom": {
+          "type": "boolean"
+        },
+        "data": {
+          "type": "object",
+          "description": "Game-specific visual or pedagogical payload (bounded map, max 30 keys)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "hidden"]
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "gameId", "subject", "topic", "week", "level", "prompt", "options", "correctAnswer", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StudentAccount": {
+      "title": "StudentAccount",
+      "description": "Persistent Grade 1 student profile, accumulated Ong Vang stars, completed games, and progress summary keyed by Firebase Auth UID (strictly zero PINs, zero passwords, zero emails).",
+      "type": "object",
+      "properties": {
+        "authUid": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "avatarSeed": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "starsCount": {
+          "type": "integer"
+        },
+        "completedGames": {
+          "type": "array",
+          "description": "Bounded list of completed game IDs (max 60)."
+        },
+        "completedRoundsCount": {
+          "type": "integer"
+        },
+        "lastAppliedRoundId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "progressSummary": {
+          "type": "object",
+          "description": "Compact map of progress counts by subject, semester, and level (max 20 keys)."
+        },
+        "legacyStarsClaimed": {
+          "type": "integer"
+        },
+        "legacyStarsStatus": {
+          "type": "string",
+          "enum": ["none", "pending_review", "approved", "rejected"]
+        },
+        "legacyMigratedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "legacyStarsApprovedCount": {
+          "type": "integer"
+        },
+        "legacyStarsReviewedBy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "legacyStarsReviewedByEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "legacyStarsReviewedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "legacyStarsReviewNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "parentNoticeAccepted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["authUid", "studentId", "fullName", "schoolId", "schoolName", "classId", "className", "starsCount", "completedGames", "completedRoundsCount", "createdAt", "updatedAt"]
+    },
+    "StudentAdaptiveState": {
+      "title": "StudentAdaptiveState",
+      "description": "Compact adaptive question selector state (seen history and weakness counters) keyed by student Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "authUid": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seenByScope": {
+          "type": "object",
+          "description": "Compact bounded map of recent seen question scopes (max 60 keys)."
+        },
+        "weaknessByGame": {
+          "type": "object",
+          "description": "Compact bounded map of per-game skill/week weakness counters (max 60 keys)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["authUid", "studentId", "seenByScope", "weaknessByGame", "updatedAt"]
+    },
+    "QuestionOverride": {
+      "title": "QuestionOverride",
+      "description": "Teacher-managed override or visibility status for a built-in question bank item.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "hidden"]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "options": {
+          "type": "array",
+          "description": "Optional overridden answer options (max 6 items)."
+        },
+        "correctAnswer": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "week": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "integer",
+          "enum": [1, 2, 3]
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "updatedBy", "updatedAt"]
+    },
+    "AppConfigDoc": {
+      "title": "AppConfigDoc",
+      "description": "Public non-PII application configuration such as author metadata (Super Admin write only).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "updatedBy", "updatedAt"]
+    },
+    "StarLedgerEntry": {
+      "title": "StarLedgerEntry",
+      "description": "Immutable per-roundId receipt proving a completed round's stars were atomically credited to students/{authUid} at most once.",
+      "type": "object",
+      "properties": {
+        "roundId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authUid": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "starsEarned": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "appliedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["roundId", "authUid", "studentId", "starsEarned", "appliedAt"]
+    }
+  },
+  "firestore": {
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Primary schools catalog (TDN-01)."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassRoom" },
+      "description": "Public non-PII class catalog (1/1 to 1/26) for school/class lookup."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Teacher profiles and active/inactive status (strictly PII-isolated; zero passwords/hashes)."
+    },
+    "/teacherAccess/{accessKey}": {
+      "schema": { "$ref": "#/entities/TeacherAccess" },
+      "description": "Authoritative RBAC lookup record indexed by Firebase UID for O(1) Firestore Security Rules."
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Teacher assignments distributed to Grade 1 classes."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Student assignment submissions (strictly private read for Super Admin, assigned active teachers, or authenticated student owner)."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/GameResult" },
+      "description": "Student gameplay results and teacher self-learning evaluations (strictly private read)."
+    },
+    "/customQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/CustomQuestion" },
+      "description": "Teacher-approved and pending custom AI questions."
+    },
+    "/students/{authUid}": {
+      "schema": { "$ref": "#/entities/StudentAccount" },
+      "description": "Persistent Grade 1 student profiles, stars, completed games, and progress summary keyed by student Firebase Auth UID."
+    },
+    "/students/{authUid}/starLedger/{roundId}": {
+      "schema": { "$ref": "#/entities/StarLedgerEntry" },
+      "description": "Immutable per-roundId star credit ledger guaranteeing each completed round credits starsCount at most once."
+    },
+    "/studentAdaptive/{authUid}": {
+      "schema": { "$ref": "#/entities/StudentAdaptiveState" },
+      "description": "Compact adaptive question selector state keyed by student Firebase Auth UID."
+    },
+    "/questionOverrides/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionOverride" },
+      "description": "Teacher-managed overrides for built-in question bank entries."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfigDoc" },
+      "description": "Public non-PII application metadata such as author information."
+    }
+  }
+}
