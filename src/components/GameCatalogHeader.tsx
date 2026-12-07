@@ -28,7 +28,7 @@ interface GameCatalogHeaderProps {
   onSelectGroup: (group: string) => void;
 }
 
-const MASCOT_3D_SRC = '/assets/home/mascot-ong-vang-3d.webp';
+const MASCOT_3D_SRC = '/assets/home/mascot-ong-vang-gen.webp';
 const CATALOG_GUIDE_PROMPT = 'Bé hãy chọn trò chơi yêu thích nhé!';
 
 export const GameCatalogHeader: React.FC<GameCatalogHeaderProps> = ({

@@ -2350,11 +2350,12 @@ export const TeacherPortalPage: React.FC<TeacherPortalPageProps> = ({ onNavigate
   }, [filteredResults]);
 
   // Handle Export CSV / Excel
-  const handleExportCSV = () => {
+  const handleExportCSV = async () => {
     if (filteredResults.length === 0) {
       alert('Chưa có dữ liệu để xuất file.');
       return;
     }
+    const XLSX = await import('xlsx');
 
     const headers = [
       'Mã học sinh',
@@ -2363,6 +2364,7 @@ export const TeacherPortalPage: React.FC<TeacherPortalPageProps> = ({ onNavigate
       'Lớp',
       'Môn học',
       'Tên trò chơi',
+      'Tuần',
       'Chế độ chơi',
       'Điểm số',
       'Tổng số câu',
@@ -2384,6 +2386,7 @@ export const TeacherPortalPage: React.FC<TeacherPortalPageProps> = ({ onNavigate
       `"${r.className}"`,
       `"${r.subject === 'math' ? 'Toán' : 'Tiếng Việt'}"`,
       `"${r.gameName}"`,
+      r.week || '',
       `"${r.mode === 'assignment' ? 'Bài cô giao' : r.mode === 'test' ? 'Thử sức' : 'Luyện tập'}"`,
       r.totalCorrect,
       r.totalQuestions,
@@ -2408,19 +2411,36 @@ export const TeacherPortalPage: React.FC<TeacherPortalPageProps> = ({ onNavigate
       `"${(r.teacherEvaluation?.comment || '').replace(/"/g, '""')}"`,
     ]);
 
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\r\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.setAttribute('href', url);
-    link.setAttribute(
-      'download',
-      `Bao_Cao_Tu_Hoc_${currentTeacher?.username}_${getTodayYmdVietnam()}.csv`
-    );
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    const detailRows = rows.map((row) => row.map((cell) =>
+      typeof cell === 'string' ? cell.replace(/^"|"$/g, '').replace(/""/g, '"') : cell
+    ));
+    const studentMap = new Map<string, { id: string; name: string; school: string; className: string; plays: number; questions: number; correct: number; firstTry: number; hints: number; seconds: number }>();
+    const skillMap = new Map<string, { school: string; className: string; subject: string; week: number | string; skill: string; students: Set<string>; plays: number; questions: number; firstTry: number; hints: number; seconds: number }>();
+    filteredResults.forEach((r) => {
+      const studentKey = [r.studentAuthUid || r.studentId || r.studentName, r.classId || r.className].join('|');
+      const student = studentMap.get(studentKey) || { id: r.studentId || '', name: r.studentName, school: r.schoolName, className: r.className, plays: 0, questions: 0, correct: 0, firstTry: 0, hints: 0, seconds: 0 };
+      student.plays++; student.questions += r.totalQuestions || 0; student.correct += r.totalCorrect || 0;
+      student.firstTry += r.correctFirstTry || 0; student.hints += r.hintsUsed || 0; student.seconds += r.durationSeconds || 0;
+      studentMap.set(studentKey, student);
+      const subject = r.subject === 'math' ? 'Toán' : 'Tiếng Việt';
+      const week = r.week || 'Chưa gắn tuần';
+      const skillKey = [r.classId || r.className, subject, week, r.gameId].join('|');
+      const skill = skillMap.get(skillKey) || { school: r.schoolName, className: r.className, subject, week, skill: r.gameName, students: new Set<string>(), plays: 0, questions: 0, firstTry: 0, hints: 0, seconds: 0 };
+      skill.students.add(studentKey); skill.plays++; skill.questions += r.totalQuestions || 0;
+      skill.firstTry += r.correctFirstTry || 0; skill.hints += r.hintsUsed || 0; skill.seconds += r.durationSeconds || 0;
+      skillMap.set(skillKey, skill);
+    });
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([headers, ...detailRows]), 'Ket qua chi tiet');
+    XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
+      ['Mã học sinh', 'Họ và tên', 'Trường', 'Lớp', 'Lượt học', 'Số câu', 'Số câu đúng', 'Đúng lần đầu', 'Tỷ lệ đúng lần đầu (%)', 'Gợi ý', 'Thời gian (giây)'],
+      ...Array.from(studentMap.values()).map((r) => [r.id, r.name, r.school, r.className, r.plays, r.questions, r.correct, r.firstTry, r.questions ? Math.round(r.firstTry / r.questions * 100) : 0, r.hints, r.seconds]),
+    ]), 'Tong hop hoc sinh');
+    XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
+      ['Trường', 'Lớp', 'Môn', 'Tuần', 'Kỹ năng / trò chơi', 'Số học sinh', 'Lượt học', 'Số câu', 'Đúng lần đầu', 'Tỷ lệ đúng lần đầu (%)', 'Gợi ý', 'Thời gian (giây)'],
+      ...Array.from(skillMap.values()).map((r) => [r.school, r.className, r.subject, r.week, r.skill, r.students.size, r.plays, r.questions, r.firstTry, r.questions ? Math.round(r.firstTry / r.questions * 100) : 0, r.hints, r.seconds]),
+    ]), 'Tuan va ky nang');
+    XLSX.writeFile(workbook, `Bao_Cao_Tu_Hoc_${currentTeacher?.username || 'giao-vien'}_${getTodayYmdVietnam()}.xlsx`);
     sound.playCorrect();
   };
 
@@ -6206,7 +6226,7 @@ export const TeacherPortalPage: React.FC<TeacherPortalPageProps> = ({ onNavigate
                   title="Xuất bảng kết quả ra file Excel / CSV (mã hóa chuẩn UTF-8 có BOM hiển thị đúng tiếng Việt)"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Xuất file Excel / CSV</span>
+                  <span>Xuất báo cáo Excel</span>
                 </button>
               </div>
             </div>
@@ -6492,6 +6512,46 @@ export const TeacherPortalPage: React.FC<TeacherPortalPageProps> = ({ onNavigate
                 </div>
               </div>
             </div>
+
+            {reportSubTab === 'all_plays' && filteredResults.length > 0 && (() => {
+              const weeks = new Map<number | string, { firstTry: number; questions: number; plays: number }>();
+              filteredResults.forEach((r) => {
+                const week = r.week || '—';
+                const entry = weeks.get(week) || { firstTry: 0, questions: 0, plays: 0 };
+                entry.firstTry += r.correctFirstTry || 0;
+                entry.questions += r.totalQuestions || 0;
+                entry.plays += 1;
+                weeks.set(week, entry);
+              });
+              const chartWeeks = Array.from(weeks.entries())
+                .sort((a, b) => typeof a[0] === 'number' && typeof b[0] === 'number' ? a[0] - b[0] : String(a[0]).localeCompare(String(b[0])))
+                .slice(-12);
+              return (
+                <section aria-label="Tỷ lệ trả lời đúng lần đầu theo tuần" className="rounded-3xl border-2 border-emerald-200 bg-white p-4 sm:p-5 shadow-sm space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="font-black text-slate-900">Tiến độ theo tuần</h3>
+                      <p className="text-xs text-slate-600">Tỷ lệ đúng lần đầu trong kết quả đang lọc · tối đa 12 tuần gần nhất</p>
+                    </div>
+                    <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-900">{filteredResults.length} lượt học</span>
+                  </div>
+                  <div className="flex min-h-40 items-end gap-2 overflow-x-auto border-b border-slate-200 px-1 pb-1">
+                    {chartWeeks.map(([week, value]) => {
+                      const accuracy = value.questions ? Math.round(value.firstTry / value.questions * 100) : 0;
+                      return (
+                        <div key={String(week)} title={`Tuần ${week}: ${accuracy}% đúng lần đầu, ${value.plays} lượt`} className="flex min-w-12 flex-1 flex-col items-center justify-end gap-1">
+                          <span className="text-[10px] font-bold text-slate-700">{accuracy}%</span>
+                          <div className="flex h-24 w-full items-end rounded-t-lg bg-emerald-50">
+                            <div aria-hidden="true" className="w-full rounded-t-lg bg-gradient-to-t from-emerald-600 to-lime-400" style={{ height: `${Math.max(4, accuracy)}%` }} />
+                          </div>
+                          <span className="text-[10px] font-bold text-slate-600">{typeof week === 'number' ? `T${week}` : week}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })()}
 
             {/* TAB VIEW 1: TẤT CẢ LƯỢT CHƠI TRỰC TUYẾN */}
             {reportSubTab === 'all_plays' && (

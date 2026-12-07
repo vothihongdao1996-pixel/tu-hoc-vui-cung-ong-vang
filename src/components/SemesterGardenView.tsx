@@ -23,26 +23,26 @@ interface SemesterGardenViewProps {
   onSelectSemester: (semester: Semester) => void;
 }
 
-const MASCOT_3D_SRC = '/assets/home/mascot-ong-vang-3d.webp';
+const MASCOT_3D_SRC = '/assets/home/mascot-ong-vang-gen.webp';
 
 const SEMESTER_ARTWORKS: Record<Subject, Record<Semester, { src: string; alt: string }>> = {
   math: {
     hk1: {
-      src: '/assets/semesters/math-hk1-3d.webp',
+      src: '/assets/semesters/math-hk1-gen.webp',
       alt: 'Minh họa 3D Toán học kì I với phép tính 2 + 3 = 5, các số trong phạm vi 10, táo đếm và khối lập phương, khối hộp chữ nhật',
     },
     hk2: {
-      src: '/assets/semesters/math-hk2-3d.webp',
+      src: '/assets/semesters/math-hk2-gen.webp',
       alt: 'Minh họa 3D Toán học kì II với các số 20, 50, 100, bó que tính, đồng hồ xem giờ, thước đo cm và bàn tính',
     },
   },
   vietnamese: {
     hk1: {
-      src: '/assets/semesters/vietnamese-hk1-3d.webp',
+      src: '/assets/semesters/vietnamese-hk1-gen.webp',
       alt: 'Minh họa 3D Tiếng Việt học kì I với sách học chữ b – bóng, c – cá, m – mèo, đ – đèn, thẻ chữ ba, mẹ, khối gỗ A B C và bút chì',
     },
     hk2: {
-      src: '/assets/semesters/vietnamese-hk2-3d.webp',
+      src: '/assets/semesters/vietnamese-hk2-gen.webp',
       alt: 'Minh họa 3D Tiếng Việt học kì II với hai bạn nhỏ cùng đọc sách truyện, hình ảnh kể chuyện sinh động, vở viết và bút chì',
     },
   },

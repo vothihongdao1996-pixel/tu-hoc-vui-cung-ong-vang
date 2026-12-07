@@ -193,57 +193,52 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const avgDuration =
     totalPlays > 0 ? Math.round(filteredResults.reduce((acc, cur) => acc + cur.durationSeconds, 0) / totalPlays) : 0;
 
-  // Export to CSV function
-  const handleExportCSV = () => {
+  // Export detail and summaries as a multi-sheet Excel workbook.
+  const handleExportCSV = async () => {
     if (filteredResults.length === 0) {
       setExportMsg('Chưa có dữ liệu lượt chơi để xuất file!');
       setTimeout(() => setExportMsg(''), 3000);
       return;
     }
+    const XLSX = await import('xlsx');
 
-    const headers = [
-      'Thời gian',
-      'Mã học sinh',
-      'Họ và tên',
-      'Trường tiểu học',
-      'Lớp',
-      'Môn học',
-      'Học kì',
-      'Tên trò chơi',
-      'Chế độ',
-      'Tổng số câu',
-      'Đúng lần đầu',
-      'Số lần gợi ý',
-      'Thời gian (giây)',
-    ];
-
-    const rows = filteredResults.map((r) => {
-      const recSemester = inferSemesterForResult(r, allAssignments);
-      return [
-        `"${formatDateTimeVi(r.timestamp)}"`,
-        `"${r.studentId}"`,
-        `"${r.studentName}"`,
-        `"${r.schoolName}"`,
-        `"${r.className}"`,
-        `"${r.subject === 'math' ? 'Toán' : 'Tiếng Việt'}"`,
-        `"${getSemesterLabel(recSemester)}"`,
-        `"${r.gameName}"`,
-        `"${r.mode}"`,
-        r.totalQuestions,
-        r.correctFirstTry,
-        r.hintsUsed,
-        r.durationSeconds,
-      ];
+    const detailRows = filteredResults.map((r) => [
+      formatDateTimeVi(r.timestamp), r.studentId, r.studentName, r.schoolName, r.className,
+      r.subject === 'math' ? 'Toán' : 'Tiếng Việt', getSemesterLabel(inferSemesterForResult(r, allAssignments)),
+      r.week || '', r.gameName, r.mode, r.totalQuestions, r.correctFirstTry, r.hintsUsed,
+      r.retryCount || 0, r.durationSeconds,
+    ]);
+    const students = new Map<string, { id: string; name: string; school: string; className: string; plays: number; questions: number; firstTry: number; hints: number; seconds: number }>();
+    const skills = new Map<string, { school: string; className: string; subject: string; week: number | string; game: string; students: Set<string>; plays: number; questions: number; firstTry: number; hints: number; seconds: number }>();
+    filteredResults.forEach((r) => {
+      const studentKey = `${r.studentId || r.studentName}__${r.className}`;
+      const student = students.get(studentKey) || { id: r.studentId, name: r.studentName, school: r.schoolName, className: r.className, plays: 0, questions: 0, firstTry: 0, hints: 0, seconds: 0 };
+      student.plays++; student.questions += r.totalQuestions || 0; student.firstTry += r.correctFirstTry || 0; student.hints += r.hintsUsed || 0; student.seconds += r.durationSeconds || 0;
+      students.set(studentKey, student);
+      const subject = r.subject === 'math' ? 'Toán' : 'Tiếng Việt';
+      const week = r.week || 'Chưa gắn tuần';
+      const skillKey = `${r.className}__${subject}__${week}__${r.gameName}`;
+      const skill = skills.get(skillKey) || { school: r.schoolName, className: r.className, subject, week, game: r.gameName, students: new Set<string>(), plays: 0, questions: 0, firstTry: 0, hints: 0, seconds: 0 };
+      skill.students.add(studentKey); skill.plays++; skill.questions += r.totalQuestions || 0; skill.firstTry += r.correctFirstTry || 0; skill.hints += r.hintsUsed || 0; skill.seconds += r.durationSeconds || 0;
+      skills.set(skillKey, skill);
     });
-
-    const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `Bao_Cao_Tu_Hoc_Lop_1_Ong_Vang_${getTodayYmdVietnam()}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const workbook = XLSX.utils.book_new();
+    const detailSheet = XLSX.utils.aoa_to_sheet([
+      ['Thời gian', 'Mã học sinh', 'Họ và tên', 'Trường', 'Lớp', 'Môn', 'Học kì', 'Tuần', 'Kỹ năng / trò chơi', 'Chế độ', 'Số câu', 'Đúng lần đầu', 'Gợi ý', 'Làm lại', 'Thời gian (giây)'],
+      ...detailRows,
+    ]);
+    const studentSheet = XLSX.utils.aoa_to_sheet([
+      ['Mã học sinh', 'Họ và tên', 'Trường', 'Lớp', 'Lượt học', 'Số câu', 'Đúng lần đầu', 'Tỷ lệ đúng lần đầu (%)', 'Tổng gợi ý', 'Thời gian (giây)'],
+      ...Array.from(students.values()).map((r) => [r.id, r.name, r.school, r.className, r.plays, r.questions, r.firstTry, r.questions ? Math.round(r.firstTry / r.questions * 100) : 0, r.hints, r.seconds]),
+    ]);
+    const skillSheet = XLSX.utils.aoa_to_sheet([
+      ['Trường', 'Lớp', 'Môn', 'Tuần', 'Kỹ năng / trò chơi', 'Số học sinh', 'Lượt học', 'Số câu', 'Đúng lần đầu', 'Tỷ lệ đúng lần đầu (%)', 'Tổng gợi ý', 'Thời gian (giây)'],
+      ...Array.from(skills.values()).map((r) => [r.school, r.className, r.subject, r.week, r.game, r.students.size, r.plays, r.questions, r.firstTry, r.questions ? Math.round(r.firstTry / r.questions * 100) : 0, r.hints, r.seconds]),
+    ]);
+    XLSX.utils.book_append_sheet(workbook, detailSheet, 'Chi tiet luot hoc');
+    XLSX.utils.book_append_sheet(workbook, studentSheet, 'Tong hop hoc sinh');
+    XLSX.utils.book_append_sheet(workbook, skillSheet, 'Tuan va ky nang');
+    XLSX.writeFile(workbook, `Bao_Cao_Tu_Hoc_Ong_Vang_${getTodayYmdVietnam()}.xlsx`);
     sound.playCorrect();
   };
 
@@ -403,7 +398,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   onClick={handleExportCSV}
                   className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow transition-all cursor-pointer"
                 >
-                  <FileSpreadsheet className="w-4 h-4" /> Xuất File Excel/CSV
+                  <FileSpreadsheet className="w-4 h-4" /> Xuất báo cáo Excel
                 </button>
                 <button
                   type="button"

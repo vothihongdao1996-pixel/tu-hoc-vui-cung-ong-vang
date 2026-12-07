@@ -491,7 +491,7 @@ export const TeacherPronunciationAuditPanel: React.FC<TeacherPronunciationAuditP
               Giọng đọc tự động hiện tại (miễn phí)
             </div>
             <p className="leading-relaxed text-amber-900/90">
-              Đang dùng <strong>Google Translate TTS (vi-VN)</strong> qua <code>/api/tts</code> (dự phòng ngoại tuyến: <code>Web Speech API</code>). Các giọng TTS miễn phí hiện nay theo âm miền Bắc nên có thể lẫn <strong>r–d–gi</strong> (vd: <em>rau → dâu</em>), <strong>tr–ch</strong>, <strong>s–x</strong>. Mục bị đánh dấu <strong>“Đọc sai”</strong> sẽ tự động bị khóa khỏi tiếng mẫu học sinh cho đến khi có bản thu thay thế.
+              Đang dùng <strong>TinyVoca-Vi</strong>, tổng hợp ngay trong trình duyệt trên thiết bị; câu chữ không gửi tới dịch vụ tạo giọng. Lần đầu cần tải mô hình khoảng 14 MB, sau đó trình duyệt lưu để dùng lại. Giọng mẫu miền Bắc vẫn có thể lẫn một số cặp âm như <strong>r–d–gi</strong>, <strong>tr–ch</strong>, <strong>s–x</strong>; mục bị đánh dấu <strong>“Đọc sai”</strong> sẽ bị khóa khỏi tiếng mẫu học sinh cho đến khi có bản thu thay thế.
             </p>
           </div>
 

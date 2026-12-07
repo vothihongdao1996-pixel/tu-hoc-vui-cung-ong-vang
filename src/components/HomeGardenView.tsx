@@ -28,9 +28,9 @@ interface HomeGardenViewProps {
 }
 
 const HOME_ASSETS = {
-  banner: '/assets/home/home-garden-banner.webp',
-  mathCard: '/assets/home/subject-math-3d.webp',
-  vietnameseCard: '/assets/home/subject-vietnamese-3d.webp',
+  banner: '/assets/home/home-garden-banner-gen.webp',
+  mathCard: '/assets/home/subject-math-gen.webp',
+  vietnameseCard: '/assets/home/subject-vietnamese-gen.webp',
 };
 
 export const HomeGardenView: React.FC<HomeGardenViewProps> = ({

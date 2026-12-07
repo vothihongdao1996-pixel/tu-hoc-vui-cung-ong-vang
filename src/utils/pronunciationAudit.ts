@@ -581,7 +581,7 @@ export function resolveItemAuditSnapshot(item: PronunciationInventoryItem): {
   const effectiveStatus: PronunciationAuditStatus =
     meta.url ? 'approved' : statusRec?.status || 'unverified';
 
-  let sourceBadgeText = 'Google Translate TTS (vi-VN) qua /api/tts';
+  let sourceBadgeText = 'TinyVoca-Vi (tổng hợp ngay trong trình duyệt)';
   let sourceBadgeTone: 'emerald' | 'sky' | 'rose' | 'amber' = 'amber';
 
   if (meta.url && meta.source === 'project_file') {

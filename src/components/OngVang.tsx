@@ -16,7 +16,8 @@ interface OngVangProps {
   use3DArt?: boolean;
 }
 
-const MASCOT_3D_SRC = '/assets/home/mascot-ong-vang-3d.webp';
+const MASCOT_3D_SRC = '/assets/home/mascot-ong-vang-gen.webp';
+const MASCOT_POSES_SRC = '/assets/home/mascot-ong-vang-poses.webp';
 
 export const OngVang: React.FC<OngVangProps> = ({
   mood = 'greeting',
@@ -30,7 +31,7 @@ export const OngVang: React.FC<OngVangProps> = ({
   use3DArt,
 }) => {
   const [mascotImgFailed, setMascotImgFailed] = useState(false);
-  const shouldRender3D = (use3DArt ?? size === 'hero') && !mascotImgFailed;
+  const shouldRender3D = (use3DArt ?? true) && !mascotImgFailed;
   const getDefaultMessage = (): string => {
     switch (mood) {
       case 'greeting':
@@ -100,13 +101,26 @@ export const OngVang: React.FC<OngVangProps> = ({
                 : 'w-16 h-16'
             }`}
           >
-            <img
-              src={MASCOT_3D_SRC}
-              alt="Nhân vật Ong Vàng 3D đeo cặp sách xanh dương, cầm bút chì vàng đang vẫy tay chào học sinh lớp 1"
-              referrerPolicy="no-referrer"
-              onError={() => setMascotImgFailed(true)}
-              className="w-full h-full rounded-full object-cover object-center bg-[#FFFDF5]"
-            />
+            {size === 'hero' ? (
+              <div
+                role="img"
+                aria-label="Ong Vàng hướng dẫn bé học bằng bảng, sách và bút chì"
+                className="w-full h-full rounded-full bg-no-repeat bg-[#FFFDF5]"
+                style={{
+                  backgroundImage: `url(${MASCOT_POSES_SRC})`,
+                  backgroundSize: '400% 190%',
+                  backgroundPosition: `${(mood === 'guide' ? 1 : mood === 'thinking' ? 2 : mood === 'praise' || mood === 'celebrate' ? 3 : 0) * 100 / 3}% 45%`,
+                }}
+              />
+            ) : (
+              <img
+                src={MASCOT_3D_SRC}
+                alt="Ong Vàng đeo cặp sách xanh, cầm bút chì và vẫy tay chào"
+                referrerPolicy="no-referrer"
+                onError={() => setMascotImgFailed(true)}
+                className="w-full h-full rounded-full object-cover object-center bg-[#FFFDF5]"
+              />
+            )}
           </div>
         ) : (
         <svg

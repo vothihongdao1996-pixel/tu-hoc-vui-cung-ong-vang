@@ -1,9 +1,9 @@
 /**
  * Sound and Speech Engine for Ong Vàng
- * 3-tier Vietnamese Grade 1 Pronunciation Architecture:
- * 1. Teacher Pre-Recorded Audio Overrides (highest priority — both phonics letters and full syllables/words).
- * 2. Free Standard Vietnamese TTS via server proxy (/api/tts) with LRU Blob caching & pitch-preserving playbackRate.
- * 3. Browser Web Speech API (vi-VN, neutral pitch = 1.0 to preserve Vietnamese tones) as automatic offline fallback.
+ * Vietnamese Grade 1 Pronunciation Architecture:
+ * 1. Teacher pre-recorded audio overrides.
+ * 2. TinyVoca-Vi inference in a local Web Worker; text stays on this device.
+ * 3. Browser Web Speech API fallback if model assets cannot load.
  */
 
 import { formatMathTextForSpeech } from './mathSpeech';
@@ -44,16 +44,13 @@ export interface PhonicsSpeakOptions {
   pauseMs?: number;
   /** Khoảng dừng giữa câu hướng dẫn và âm mẫu (ms, mặc định 500ms) */
   introPauseMs?: number;
-  /** Tốc độ đọc âm mẫu (mặc định 0.82 cho Web Speech API; 0.88 cho audio chuẩn /api/tts) */
+  /** Tốc độ đọc âm mẫu */
   rate?: number;
   /** Chỉ dùng trong công cụ "Kiểm tra phát âm" của giáo viên để nghe thử giọng máy kể cả khi đã đánh dấu đọc sai */
   allowBlockedForTeacherAudit?: boolean;
   /** Callback khi hoàn tất toàn bộ chuỗi phát âm */
   onEnd?: () => void;
 }
-
-const MAX_CLIENT_TTS_CACHE = 140;
-const MAX_SERVER_TTS_TEXT_LENGTH = 215;
 
 class SoundManager {
   private ctx: AudioContext | null = null;
@@ -67,11 +64,13 @@ class SoundManager {
   private activeAudio: HTMLAudioElement | null = null;
   private pendingTimers: Set<number> = new Set();
 
-  // Client-side LRU Blob URL cache for /api/tts standard Vietnamese voice
-  private ttsBlobCache: Map<string, string> = new Map();
-  private ttsInFlight: Map<string, Promise<string | null>> = new Map();
-  private ttsConsecutiveFailures: number = 0;
-  private ttsCooldownUntil: number = 0;
+  // TinyVoca-Vi runs inference in a local Web Worker; only the model/runtime assets are downloaded.
+  private localTtsWorker: Worker | null = null;
+  private localTtsReady: Promise<void> | null = null;
+  private localTtsRequestId = 0;
+  private localTtsActiveId: number | null = null;
+  private localTtsChunks: Float32Array[] = [];
+  private localTtsResolve: ((audio: Blob | null) => void) | null = null;
 
   // Chống lặp cùng một lời khen / động viên liên tiếp giữa các câu hỏi
   private lastPraiseIndex: number = -1;
@@ -445,119 +444,139 @@ class SoundManager {
     return processed.trim();
   }
 
-  // ==================== TIER 2: FREE STANDARD VIETNAMESE TTS (/api/tts) ====================
-
-  private getCachedTtsBlobUrl(cacheKey: string): string | null {
-    const existing = this.ttsBlobCache.get(cacheKey);
-    if (!existing) return null;
-    this.ttsBlobCache.delete(cacheKey);
-    this.ttsBlobCache.set(cacheKey, existing);
-    return existing;
-  }
-
-  private setCachedTtsBlobUrl(cacheKey: string, blobUrl: string): void {
-    if (this.ttsBlobCache.has(cacheKey)) {
-      this.ttsBlobCache.delete(cacheKey);
-    } else if (this.ttsBlobCache.size >= MAX_CLIENT_TTS_CACHE) {
-      const oldestKey = this.ttsBlobCache.keys().next().value;
-      if (oldestKey !== undefined) {
-        const oldestUrl = this.ttsBlobCache.get(oldestKey);
-        this.ttsBlobCache.delete(oldestKey);
-        if (oldestUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
-          try {
-            URL.revokeObjectURL(oldestUrl);
-          } catch {
-            // Ignore revoke errors
-          }
-        }
-      }
-    }
-    this.ttsBlobCache.set(cacheKey, blobUrl);
-  }
-
-  private fetchStandardTtsBlobUrl(cleanText: string): Promise<string | null> {
-    if (
-      typeof window === 'undefined' ||
-      typeof fetch !== 'function' ||
-      typeof URL === 'undefined' ||
-      typeof URL.createObjectURL !== 'function'
-    ) {
-      return Promise.resolve(null);
-    }
-
-    const text = cleanText.normalize('NFC').trim();
-    if (!text || text.length > MAX_SERVER_TTS_TEXT_LENGTH) {
-      return Promise.resolve(null);
-    }
-
-    const cached = this.getCachedTtsBlobUrl(text);
-    if (cached) return Promise.resolve(cached);
-
-    if (Date.now() < this.ttsCooldownUntil) {
-      return Promise.resolve(null);
-    }
-
-    const existingPromise = this.ttsInFlight.get(text);
-    if (existingPromise) return existingPromise;
-
-    const reqPromise = (async (): Promise<string | null> => {
-      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timeoutId = controller ? window.setTimeout(() => controller.abort(), 4500) : null;
-
+  private createLocalTtsWorker(): Promise<void> {
+    if (this.localTtsReady) return this.localTtsReady;
+    this.localTtsReady = new Promise<void>((resolve, reject) => {
       try {
-        const res = await fetch(`/api/tts?text=${encodeURIComponent(text)}`, {
-          method: 'GET',
-          signal: controller?.signal,
+        const worker = new Worker('/assets/tts/tiny-voca.worker.js');
+        this.localTtsWorker = worker;
+        let settled = false;
+        const timeout = window.setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          reject(new Error('Quá thời gian khởi tạo giọng đọc tiếng Việt.'));
+        }, 120000);
+        worker.onmessage = (event: MessageEvent) => {
+          const data = event.data as {
+            type?: string; id?: number; text?: string; progress?: number; audio?: Float32Array;
+            sampleRate?: number; message?: string;
+          };
+          if (data.type === 'status') {
+            window.dispatchEvent(new CustomEvent('ongvang-tts-status', { detail: { text: data.text, progress: data.progress } }));
+          } else if (data.type === 'ready' && !settled) {
+            settled = true;
+            window.clearTimeout(timeout);
+            window.dispatchEvent(new CustomEvent('ongvang-tts-status', { detail: { text: 'Giọng đọc tiếng Việt đã sẵn sàng trên thiết bị.' } }));
+            resolve();
+          } else if (data.type === 'chunk' && data.id === this.localTtsActiveId && data.audio) {
+            this.localTtsChunks.push(data.audio instanceof Float32Array ? data.audio : new Float32Array(data.audio));
+          } else if (data.type === 'done' && data.id === this.localTtsActiveId) {
+            const chunks = this.localTtsChunks;
+            this.localTtsChunks = [];
+            this.localTtsActiveId = null;
+            this.localTtsResolve?.(this.encodeLocalWav(chunks, data.sampleRate || 24000));
+            this.localTtsResolve = null;
+          } else if (data.type === 'error') {
+            if (!settled) {
+              settled = true;
+              window.clearTimeout(timeout);
+              reject(new Error(data.message || 'Không tải được mô hình giọng đọc tiếng Việt.'));
+            } else if (data.id === this.localTtsActiveId) {
+              this.localTtsActiveId = null;
+              this.localTtsChunks = [];
+              this.localTtsResolve?.(null);
+              this.localTtsResolve = null;
+            }
+          }
+        };
+        worker.onerror = () => {
+          if (!settled) {
+            settled = true;
+            window.clearTimeout(timeout);
+            reject(new Error('Không tải được mô hình giọng đọc tiếng Việt.'));
+          } else {
+            this.localTtsActiveId = null;
+            this.localTtsChunks = [];
+            this.localTtsResolve?.(null);
+            this.localTtsResolve = null;
+          }
+        };
+        worker.postMessage({
+          type: 'init',
+          modelUrl: 'https://huggingface.co/datmt24/tiny-voca-vi/resolve/main/onnx/tiny-voca-vi-v0.2.2-hnvocos-fp16.onnx',
         });
-        if (!res.ok) {
-          this.recordTtsFailure();
-          return null;
-        }
-        const contentType = (res.headers.get('content-type') || '').toLowerCase();
-        if (!contentType.includes('audio')) {
-          this.recordTtsFailure();
-          return null;
-        }
-        const blob = await res.blob();
-        if (!blob || blob.size === 0) {
-          this.recordTtsFailure();
-          return null;
-        }
-        this.ttsConsecutiveFailures = 0;
-        const blobUrl = URL.createObjectURL(blob);
-        this.setCachedTtsBlobUrl(text, blobUrl);
-        return blobUrl;
-      } catch {
-        this.recordTtsFailure();
-        return null;
-      } finally {
-        if (timeoutId !== null) window.clearTimeout(timeoutId);
-        this.ttsInFlight.delete(text);
+      } catch (error) {
+        reject(error);
       }
-    })();
-
-    this.ttsInFlight.set(text, reqPromise);
-    return reqPromise;
+    });
+    this.localTtsReady.catch(() => {
+      this.localTtsReady = null;
+      this.localTtsWorker?.terminate();
+      this.localTtsWorker = null;
+    });
+    return this.localTtsReady;
   }
 
-  private recordTtsFailure() {
-    this.ttsConsecutiveFailures += 1;
-    if (this.ttsConsecutiveFailures >= 3) {
-      // Tạm nghỉ 25 giây để chuyển nhanh sang Web Speech API nếu máy đang offline
-      this.ttsCooldownUntil = Date.now() + 25000;
-      this.ttsConsecutiveFailures = 0;
+  private encodeLocalWav(chunks: Float32Array[], sampleRate: number): Blob {
+    const sampleCount = chunks.reduce((total, chunk) => total + chunk.length, 0);
+    const buffer = new ArrayBuffer(44 + sampleCount * 2);
+    const view = new DataView(buffer);
+    const writeText = (offset: number, value: string) => {
+      for (let i = 0; i < value.length; i += 1) view.setUint8(offset + i, value.charCodeAt(i));
+    };
+    writeText(0, 'RIFF');
+    view.setUint32(4, 36 + sampleCount * 2, true);
+    writeText(8, 'WAVE');
+    writeText(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeText(36, 'data');
+    view.setUint32(40, sampleCount * 2, true);
+    let offset = 44;
+    for (const chunk of chunks) {
+      for (const rawSample of chunk) {
+        const sample = Math.max(-1, Math.min(1, rawSample));
+        view.setInt16(offset, sample < 0 ? sample * 32768 : sample * 32767, true);
+        offset += 2;
+      }
+    }
+    return new Blob([buffer], { type: 'audio/wav' });
+  }
+
+  private async speakLocalVietnamese(text: string, token: number, rate: number, onFinished?: () => void): Promise<boolean> {
+    try {
+      await this.createLocalTtsWorker();
+      if (token !== this.playbackToken || !this.soundEnabled || !this.localTtsWorker) return true;
+      const id = ++this.localTtsRequestId;
+      this.localTtsActiveId = id;
+      this.localTtsChunks = [];
+      const audioBlob = await new Promise<Blob | null>((resolve) => {
+        this.localTtsResolve = resolve;
+        this.localTtsWorker?.postMessage({ type: 'speak', id, text, voiceId: 1, speed: Math.max(0.85, Math.min(1.15, rate)), pause: 1, stress: 1 });
+      });
+      if (token !== this.playbackToken || !this.soundEnabled) return true;
+      if (!audioBlob) return false;
+      const audioUrl = URL.createObjectURL(audioBlob);
+      this.playAudioClipOrFallback(audioUrl, text, token, rate, 1, () => {
+        URL.revokeObjectURL(audioUrl);
+        onFinished?.();
+      }, 1);
+      window.setTimeout(() => URL.revokeObjectURL(audioUrl), 60000);
+      return true;
+    } catch (error) {
+      window.dispatchEvent(new CustomEvent('ongvang-tts-status', {
+        detail: { text: `Không tải được mô hình giọng đọc; đang dùng giọng dự phòng. ${error instanceof Error ? error.message : ''}` },
+      }));
+      return false;
     }
   }
 
-  private prefetchStandardTts(text: string) {
-    if (!this.soundEnabled || !text) return;
-    const trimmed = text.normalize('NFC').trim();
-    if (!trimmed || trimmed.length > MAX_SERVER_TTS_TEXT_LENGTH) return;
-    if (this.ttsBlobCache.has(trimmed)) return;
-    void this.fetchStandardTtsBlobUrl(trimmed);
-  }
-
-  // ==================== TIER 3: WEB SPEECH API (NEUTRAL PITCH = 1.0) ====================
+  // ==================== BROWSER SPEECH FALLBACK ====================
 
   /**
    * Phát 1 câu/âm bằng Web Speech API trong cùng phiên playbackToken (dự phòng khi offline).
@@ -628,7 +647,7 @@ class SoundManager {
   }
 
   /**
-   * Phát file âm thanh (giọng giáo viên thu sẵn hoặc MP3 từ /api/tts) qua HTMLAudioElement.
+   * Phát file giáo viên thu sẵn hoặc WAV tổng hợp trên thiết bị qua HTMLAudioElement.
    * Giữ nguyên cao độ (preservesPitch = true) để dấu thanh tiếng Việt chuẩn xác ở tốc độ chậm vừa phải.
    * Nếu không phát được thì tự động dự phòng mượt mà về Web Speech API.
    */
@@ -717,8 +736,8 @@ class SoundManager {
   /**
    * Phát 1 đoạn tiếng Việt theo chuỗi ưu tiên:
    * 1. File thu âm giáo viên (nếu có khớp trực tiếp với tiếng/từ ngắn)
-   * 2. Giọng Tiếng Việt chuẩn miễn phí qua /api/tts (đồng nhất trên mọi máy)
-   * 3. Web Speech API vi-VN với pitch = 1.0 (tự động dự phòng khi offline)
+   * 2. TinyVoca-Vi tổng hợp trực tiếp trên thiết bị
+   * 3. Web Speech API làm phương án dự phòng
    */
   private speakSmartWithToken(
     speechReadyText: string,
@@ -765,42 +784,13 @@ class SoundManager {
       return;
     }
 
-    // Ưu tiên 2: Giọng Tiếng Việt chuẩn miễn phí qua /api/tts (dùng cho đoạn <= 215 ký tự)
-    if (speechReadyText.length <= MAX_SERVER_TTS_TEXT_LENGTH) {
-      void this.fetchStandardTtsBlobUrl(speechReadyText).then((blobUrl) => {
-        if (token !== this.playbackToken || !this.soundEnabled) return;
-        if (blobUrl) {
-          this.playAudioClipOrFallback(
-            blobUrl,
-            speechReadyText,
-            token,
-            options.webSpeechRate,
-            webPitch,
-            options.onFinished,
-            options.audioPlaybackRate
-          );
-        } else {
-          // Ưu tiên 3: Web Speech API vi-VN (pitch = 1.0 trung tính)
-          this.speakUtteranceWithToken(
-            speechReadyText,
-            token,
-            options.webSpeechRate,
-            webPitch,
-            options.onFinished
-          );
-        }
-      });
-      return;
-    }
+    // Ưu tiên đọc trực tiếp trên thiết bị bằng TinyVoca-Vi, không gửi câu chữ tới dịch vụ TTS.
+    void this.speakLocalVietnamese(speechReadyText, token, options.audioPlaybackRate, options.onFinished).then((playedLocally) => {
+      if (playedLocally || token !== this.playbackToken || !this.soundEnabled) return;
 
-    // Đoạn rất dài (> 215 ký tự): dùng Web Speech API vi-VN pitch = 1.0
-    this.speakUtteranceWithToken(
-      speechReadyText,
-      token,
-      options.webSpeechRate,
-      webPitch,
-      options.onFinished
-    );
+      // Luôn giữ đường dự phòng không gọi API tổng hợp giọng nói.
+      this.speakUtteranceWithToken(speechReadyText, token, options.webSpeechRate, webPitch, options.onFinished);
+    });
   }
 
   /**
@@ -877,8 +867,8 @@ class SoundManager {
   /**
    * Phát âm chuẩn chữ cái / âm / tiếng / từ cho các trò chơi luyện nghe Tiếng Việt lớp 1:
    * - Ưu tiên 1: File thu âm giọng giáo viên (hỗ trợ ĐẦY ĐỦ cả chữ cái, âm ghép lẫn tiếng/từ như "trời", "nồi"...).
-   * - Ưu tiên 2: Giọng Tiếng Việt chuẩn miễn phí qua /api/tts với tốc độ chậm vừa phải, giữ nguyên cao độ dấu thanh.
-   * - Ưu tiên 3: Web Speech API vi-VN (pitch = 1.0) dự phòng tự động khi offline.
+   * - Ưu tiên 2: TinyVoca-Vi tổng hợp giọng tiếng Việt trực tiếp trên thiết bị.
+   * - Ưu tiên 3: Web Speech API dự phòng khi không tải được mô hình.
    * - Mặc định đọc mẫu 2 lần với khoảng nghỉ rõ ràng (1000ms) giữa hai lần đọc.
    * - Tuyệt đối không sửa chính tả tiếng Việt để ép máy đọc.
    */
@@ -898,7 +888,7 @@ class SoundManager {
     const webSpeechRate = options?.rate ?? (isCustomWord ? 0.82 : 0.8);
     // Cao độ trung tính 1.0 để giữ trọn thanh điệu tiếng Việt
     const webSpeechPitch = 1.0;
-    // Tốc độ phát MP3 chuẩn /api/tts chậm vừa phải, tự nhiên, giữ nguyên cao độ
+    // Tốc độ đọc chậm vừa phải cho học sinh lớp 1.
     const targetAudioPlaybackRate = isCustomWord ? 0.88 : 0.86;
 
     const spokenUnit = isCustomWord
@@ -934,11 +924,6 @@ class SoundManager {
       ) {
         options?.onEnd?.();
         return;
-      }
-
-      // Tải trước âm thanh mẫu trong lúc đọc câu dẫn để phát ngay không trễ giữa câu dẫn và mẫu
-      if (!teacherAudioUrl) {
-        this.prefetchStandardTts(spokenUnit);
       }
 
       const playSingleTarget = (remaining: number) => {
@@ -1093,6 +1078,11 @@ class SoundManager {
 
   public stopSpeech() {
     this.playbackToken += 1;
+    this.localTtsWorker?.postMessage({ type: 'stop' });
+    this.localTtsActiveId = null;
+    this.localTtsChunks = [];
+    this.localTtsResolve?.(null);
+    this.localTtsResolve = null;
     this.clearAllTimers();
     this.stopActiveAudio();
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {

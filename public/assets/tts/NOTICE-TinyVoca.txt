@@ -1,0 +1,7 @@
+TinyVoca-Vi v0.2.2
+Copyright and license: TinyVoca-Vi by datmt (Apache License 2.0).
+Source: https://github.com/datmt/tiny-voca-vi
+Model weights are downloaded on first use from:
+https://huggingface.co/datmt24/tiny-voca-vi
+The local frontend includes the project's g2p.js, en_lexicon.js and worker.js.
+See LICENSE-Apache-2.0.txt for the license terms.

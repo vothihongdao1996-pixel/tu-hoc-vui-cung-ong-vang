@@ -400,7 +400,7 @@ export async function registerStudentWithPin(studentId: string, pin6: string): P
 export async function signInStudentWithPin(studentId: string, pin6: string): Promise<StudentPinAuthResult> {
   const normalizedCode = normalizeStudentCode(studentId);
   if (!isValidStudentCodeFormat(normalizedCode)) {
-    throw new Error('Mã học sinh không đúng định dạng (ví dụ: HS-482910).');
+    throw new Error('Tên đăng nhập không đúng định dạng (ví dụ: 01-NGUYEN-MINH-AN).');
   }
 
   const lock = getStudentPinLockoutStatus(normalizedCode);

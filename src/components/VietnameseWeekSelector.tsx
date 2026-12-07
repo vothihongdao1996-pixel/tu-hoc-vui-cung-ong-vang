@@ -20,6 +20,7 @@ import {
   WeekFilterConfig,
   WeekFilterMode,
 } from '../types';
+import { getGeneratedGameArtwork } from '../utils/generatedGameArtwork';
 import {
   getGameLevelForSemester,
   getGameNameForSemester,
@@ -62,7 +63,7 @@ interface VietnameseWeekSelectorProps {
 type StudentPracticeMode = 'single_week' | 'cumulative_to_week';
 
 const DEFAULT_MAX_QUESTIONS_PER_TURN = 10;
-const MASCOT_3D_SRC = '/assets/home/mascot-ong-vang-3d.webp';
+const MASCOT_3D_SRC = '/assets/home/mascot-ong-vang-gen.webp';
 const WEEK_GUIDE_PROMPT = 'Bé hãy chọn tuần học và cùng Ong Vàng luyện tập nhé!';
 
 const LEVEL_TEXT: Record<DifficultyLevel, string> = {
@@ -106,7 +107,7 @@ export const VietnameseWeekSelector: React.FC<VietnameseWeekSelectorProps> = ({
 
   const displayName = getGameNameForSemester(game, semester);
   const displayLevel: DifficultyLevel = getGameLevelForSemester(game, semester);
-  const artworkSrc = `/assets/games/${game.id}.svg`;
+  const artworkSrc = getGeneratedGameArtwork(game.id);
 
   // Tính toàn bộ thống kê câu hỏi thực tế của riêng trò chơi này theo từng tuần trong học kì
   const bankStats = useMemo(() => {
@@ -338,7 +339,7 @@ export const VietnameseWeekSelector: React.FC<VietnameseWeekSelectorProps> = ({
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setArtworkFailed(true)}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 ) : isMath ? (
                   <Calculator className="w-7 h-7 text-[#FF8A34]" />

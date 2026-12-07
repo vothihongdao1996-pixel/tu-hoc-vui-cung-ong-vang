@@ -196,6 +196,16 @@ export const MathGame1_DemSo: React.FC<MathGame1Props> = ({
 
   // Render high-fidelity cartoon item with dynamic sizing based on question count
   const renderItemGraphic = (type: string, count: number) => {
+    const stickerAsset: Record<string, string> = {
+      bee: 'bee', strawberry: 'strawberry', carrot: 'carrot', flower: 'flower', star: 'star',
+      apple: 'apple', banana: 'banana', orange: 'orange', watermelon: 'watermelon', grape: 'grape',
+      butterfly: 'butterfly', fish: 'fish', duck: 'duck', chick: 'chick', rabbit: 'rabbit', book: 'book',
+    };
+    const renderSticker = (name: string) => (
+      <span className={`${emojiSize} filter drop-shadow-md select-none leading-none flex items-center justify-center`}>
+        <img src={`/assets/stickers/${name}.webp`} alt="" aria-hidden="true" className="w-[1.15em] h-[1.15em] object-contain" />
+      </span>
+    );
     let beeSize = 'w-18 h-18 sm:w-22 sm:h-22 md:w-24 md:h-24';
     let emojiSize = 'text-5xl sm:text-6xl';
 
@@ -217,66 +227,43 @@ export const MathGame1_DemSo: React.FC<MathGame1Props> = ({
       case 'bee':
         return (
           <div className={`${beeSize} flex items-center justify-center animate-float select-none`}>
-            {/* 3D Animated Bee Graphic */}
-            <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-md select-none">
-              {/* Wings */}
-              <ellipse cx="38" cy="30" rx="16" ry="10" transform="rotate(-30 38 30)" fill="#BAE6FD" fillOpacity="0.85" stroke="#38BDF8" strokeWidth="2" className="animate-wing origin-[45px_35px]" />
-              <ellipse cx="62" cy="30" rx="16" ry="10" transform="rotate(30 62 30)" fill="#BAE6FD" fillOpacity="0.85" stroke="#38BDF8" strokeWidth="2" className="animate-wing origin-[55px_35px]" />
-              {/* Bee body */}
-              <ellipse cx="50" cy="55" rx="28" ry="24" fill="#FBBF24" stroke="#D97706" strokeWidth="3" />
-              {/* Stripes */}
-              <path d="M 32 45 Q 50 49 68 45" stroke="#78350F" strokeWidth="5" strokeLinecap="round" />
-              <path d="M 28 56 Q 50 61 72 56" stroke="#78350F" strokeWidth="5" strokeLinecap="round" />
-              <path d="M 33 67 Q 50 71 67 67" stroke="#78350F" strokeWidth="4.5" strokeLinecap="round" />
-              {/* Eyes */}
-              <circle cx="42" cy="48" r="4.5" fill="#78350F" />
-              <circle cx="40.5" cy="46.5" r="1.5" fill="white" />
-              <circle cx="58" cy="48" r="4.5" fill="#78350F" />
-              <circle cx="56.5" cy="46.5" r="1.5" fill="white" />
-              {/* Rosy Cheeks */}
-              <circle cx="35" cy="54" r="3" fill="#FDA4AF" opacity="0.8" />
-              <circle cx="65" cy="54" r="3" fill="#FDA4AF" opacity="0.8" />
-              {/* Smile */}
-              <path d="M 46 54 Q 50 58 54 54" stroke="#78350F" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-              {/* Stinger */}
-              <polygon points="50,80 47,88 53,88" fill="#78350F" />
-            </svg>
+            <img src="/assets/stickers/bee.webp" alt="" aria-hidden="true" className="w-full h-full object-contain drop-shadow-md" />
           </div>
         );
       case 'strawberry':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🍓</span>;
+        return renderSticker(stickerAsset[type]);
       case 'carrot':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🥕</span>;
+        return renderSticker(stickerAsset[type]);
       case 'flower':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🌻</span>;
+        return renderSticker(stickerAsset[type]);
       case 'star':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-pulse-gentle leading-none`}>⭐</span>;
+        return renderSticker(stickerAsset[type]);
       case 'apple':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🍎</span>;
+        return renderSticker(stickerAsset[type]);
       case 'banana':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🍌</span>;
+        return renderSticker(stickerAsset[type]);
       case 'orange':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🍊</span>;
+        return renderSticker(stickerAsset[type]);
       case 'watermelon':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🍉</span>;
+        return renderSticker(stickerAsset[type]);
       case 'grape':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🍇</span>;
+        return renderSticker(stickerAsset[type]);
       case 'butterfly':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🦋</span>;
+        return renderSticker(stickerAsset[type]);
       case 'fish':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🐠</span>;
+        return renderSticker(stickerAsset[type]);
       case 'duck':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🦆</span>;
+        return renderSticker(stickerAsset[type]);
       case 'chick':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🐥</span>;
+        return renderSticker(stickerAsset[type]);
       case 'rabbit':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🐰</span>;
+        return renderSticker(stickerAsset[type]);
       case 'balloon':
         return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🎈</span>;
       case 'pencil':
         return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>✏️</span>;
       case 'book':
-        return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>📘</span>;
+        return renderSticker(stickerAsset[type]);
       case 'leaf':
         return <span className={`${emojiSize} filter drop-shadow-md select-none animate-float leading-none`}>🍃</span>;
       case 'cupcake':
@@ -355,6 +342,7 @@ export const MathGame1_DemSo: React.FC<MathGame1Props> = ({
               key={idx}
               type="button"
               onClick={() => handleItemClick(idx)}
+              aria-label={`${isCounted ? 'Bỏ đánh dấu' : 'Đánh dấu'} ${getItemLabel(question.itemType)} thứ ${idx + 1} ${isCounted ? 'đã đếm' : 'khi đếm'}`}
               className={`relative ${itemBtnClass} rounded-3xl transition-all duration-200 transform cursor-pointer active:scale-95 flex items-center justify-center ${
                 isCounted
                   ? 'bg-amber-100 shadow-lg border-3 border-amber-500 scale-105 ring-4 ring-amber-300/70'

@@ -21,6 +21,7 @@ import {
   History,
   X,
   Lock,
+  KeyRound,
 } from 'lucide-react';
 import type {
   ClassEntity,
@@ -40,6 +41,8 @@ import {
 } from '../utils/firestoreStore';
 import { formatDateTimeVi } from '../utils/dateFormat';
 import { sound } from '../utils/sound';
+import { getAuthHeaders } from '../utils/auth';
+import { TeacherStudentRosterPanel } from './TeacherStudentRosterPanel';
 
 type ApprovalFilter = 'all' | 'pending_review' | 'approved' | 'rejected';
 
@@ -145,6 +148,29 @@ export const TeacherStudentsTab: React.FC<TeacherStudentsTabProps> = ({
   const [reviewDialog, setReviewDialog] = useState<ReviewDialogState | null>(null);
   const [reviewDialogError, setReviewDialogError] = useState<string>('');
   const [isSubmittingReview, setIsSubmittingReview] = useState(false);
+  const [resetPinResult, setResetPinResult] = useState<{ studentId: string; fullName: string; pin: string } | null>(null);
+  const [resettingStudentUid, setResettingStudentUid] = useState('');
+
+  const handleResetStudentPin = async (student: StudentProfile) => {
+    if (!student.authUid || resettingStudentUid) return;
+    setResettingStudentUid(student.authUid);
+    setResetPinResult(null);
+    setStatusMessage(null);
+    try {
+      const response = await fetch(`/api/teacher/students/${encodeURIComponent(student.authUid)}/reset-pin`, {
+        method: 'POST',
+        headers: { ...getAuthHeaders() },
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload?.error || 'Chưa đặt lại được PIN.');
+      setResetPinResult(payload);
+      setStatusMessage({ type: 'success', text: `Đã tạo PIN mới cho ${student.fullName}. Hãy ghi lại ngay; PIN chỉ hiện lần này.` });
+    } catch (err: any) {
+      setStatusMessage({ type: 'error', text: err?.message || 'Không thể kết nối máy chủ.' });
+    } finally {
+      setResettingStudentUid('');
+    }
+  };
 
   // Keep schoolFilter valid when teacher scope changes
   useEffect(() => {
@@ -756,6 +782,17 @@ export const TeacherStudentsTab: React.FC<TeacherStudentsTabProps> = ({
         )}
       </div>
 
+      {Object.keys(getAuthHeaders()).length > 0 && !isInactiveTeacher && (
+        <TeacherStudentRosterPanel classes={allowedClasses} onProvisioned={loadStudentsData} />
+      )}
+
+      {resetPinResult && (
+        <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-4">
+          <p className="text-sm font-bold text-amber-950">PIN mới • {resetPinResult.fullName}: <code className="rounded bg-white px-2 py-1 text-base">{resetPinResult.pin}</code> <span className="font-medium">(mã đăng nhập: {resetPinResult.studentId})</span></p>
+          <button type="button" onClick={() => setResetPinResult(null)} className="rounded-xl bg-amber-200 px-3 py-2 text-xs font-black text-amber-950">Đã ghi lại</button>
+        </div>
+      )}
+
       {/* Results List: Desktop Table + Mobile Cards */}
       <div className="bg-white rounded-3xl border-2 border-amber-200 shadow-sm overflow-hidden">
         <div className="px-4 sm:px-6 py-3.5 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2">
@@ -887,6 +924,15 @@ export const TeacherStudentsTab: React.FC<TeacherStudentsTabProps> = ({
                           {renderReviewHistory(st)}
                         </td>
                         <td className="py-3.5 px-4 text-right">
+                          <button
+                            type="button"
+                            onClick={() => void handleResetStudentPin(st)}
+                            disabled={!st.authUid || resettingStudentUid === st.authUid || Boolean(resettingStudentUid)}
+                            className="mb-2 inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[11px] font-bold text-amber-900 disabled:opacity-50"
+                          >
+                            <KeyRound className="h-3 w-3" />
+                            {resettingStudentUid === st.authUid ? 'Đang tạo…' : 'Đặt lại PIN'}
+                          </button>
                           {isPending && st.authUid ? (
                             <div className="flex flex-col items-end gap-1.5">
                               <button
@@ -979,6 +1025,16 @@ export const TeacherStudentsTab: React.FC<TeacherStudentsTabProps> = ({
                     </div>
 
                     {renderReviewHistory(st)}
+
+                    <button
+                      type="button"
+                      onClick={() => void handleResetStudentPin(st)}
+                      disabled={!st.authUid || resettingStudentUid === st.authUid || Boolean(resettingStudentUid)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 disabled:opacity-50"
+                    >
+                      <KeyRound className="h-3.5 w-3.5" />
+                      {resettingStudentUid === st.authUid ? 'Đang tạo PIN…' : 'Đặt lại PIN'}
+                    </button>
 
                     {isPending && st.authUid && (
                       <div className="flex items-center gap-2 pt-1">

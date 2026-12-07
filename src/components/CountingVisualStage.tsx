@@ -285,11 +285,16 @@ export const CountingVisualStage: React.FC<CountingVisualStageProps> = ({
 
   const renderSingleItem = (index: number) => {
     const isBee = itemType === 'bee' || itemGraphicType === 'bee_svg' || (emojiString && emojiString.includes('🐝'));
+    const stickerByType: Record<string, string> = {
+      bee: 'bee', strawberry: 'strawberry', carrot: 'carrot', flower: 'flower', star: 'star',
+      apple: 'apple', fish: 'fish', banana: 'banana', orange: 'orange', watermelon: 'watermelon',
+      grape: 'grape', butterfly: 'butterfly', duck: 'duck', chick: 'chick', rabbit: 'rabbit', book: 'book',
+    };
 
     if (isBee) {
       return (
         <div className={`${beeSvgSizeClass} flex items-center justify-center transition-transform`}>
-          <CuteCartoonBeeSvg />
+          <img src="/assets/stickers/bee.webp" alt="" aria-hidden="true" className="w-full h-full object-contain drop-shadow-sm" />
         </div>
       );
     }
@@ -319,9 +324,17 @@ export const CountingVisualStage: React.FC<CountingVisualStageProps> = ({
       emoji = emojis[index % emojis.length] || emojis[0] || '🐝';
     }
 
+    const stickerByEmoji: Record<string, string> = {
+      '🍓': 'strawberry', '🥕': 'carrot', '🌻': 'flower', '⭐': 'star', '🌟': 'star',
+      '🍎': 'apple', '🐠': 'fish', '🐟': 'fish', '🍌': 'banana', '🍊': 'orange', '🍉': 'watermelon',
+      '🍇': 'grape', '🦋': 'butterfly', '🦆': 'duck', '🐥': 'chick', '🐰': 'rabbit', '📘': 'book',
+    };
+    const sticker = stickerByType[itemType] || stickerByEmoji[emoji];
     return (
-      <span className={`${emojiSizeClass} select-none filter drop-shadow-sm transition-transform leading-none`}>
-        {emoji}
+      <span className={`${emojiSizeClass} select-none filter drop-shadow-sm transition-transform leading-none flex items-center justify-center`}>
+        {sticker ? (
+          <img src={`/assets/stickers/${sticker}.webp`} alt="" aria-hidden="true" className="w-[1.15em] h-[1.15em] object-contain" />
+        ) : emoji}
       </span>
     );
   };
@@ -335,6 +348,7 @@ export const CountingVisualStage: React.FC<CountingVisualStageProps> = ({
         type="button"
         disabled={!interactive}
         onClick={() => handleItemClick(idx)}
+        aria-label={`${isCounted ? 'Bỏ đánh dấu' : 'Đánh dấu'} ${getItemName(itemType)} thứ ${idx + 1} ${isCounted ? 'đã đếm' : 'khi đếm'}`}
         className={`relative ${itemContainerClass} rounded-3xl transition-all duration-200 transform flex items-center justify-center ${
           interactive ? 'cursor-pointer active:scale-95' : 'cursor-default'
         } ${

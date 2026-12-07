@@ -716,18 +716,19 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
             {mode === 'login' ? (
               <>
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
-                    <span className="text-red-500 font-black">*</span> MÃ HỌC SINH
+                  <label htmlFor="student-login-code" className="block text-xs sm:text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                    <span className="text-red-500 font-black">*</span> TÊN ĐĂNG NHẬP / MÃ HỌC SINH
                   </label>
                   <div className="relative">
                     <input
+                      id="student-login-code"
                       type="text"
                       value={loginStudentId}
                       onChange={(e) => {
                         setLoginStudentId(e.target.value.toUpperCase());
                         setErrorMsg('');
                       }}
-                      placeholder="Ví dụ: HS-482910"
+                      placeholder="Ví dụ: 01-NGUYEN-MINH-AN"
                       autoComplete="username"
                       className="w-full px-4 py-3 pl-10 rounded-2xl border-2 border-amber-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-200 outline-none text-sm sm:text-base font-mono font-bold text-slate-800 uppercase transition-all bg-white"
                       required
@@ -737,11 +738,12 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                  <label htmlFor="student-login-pin" className="block text-xs sm:text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
                     <span className="text-red-500 font-black">*</span> MÃ PIN 6 CHỮ SỐ
                   </label>
                   <div className="relative">
                     <input
+                      id="student-login-pin"
                       type={showPin ? 'text' : 'password'}
                       inputMode="numeric"
                       pattern="\d{6}"
@@ -780,11 +782,12 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
               <>
                 {/* Ô 1: Họ và tên */}
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                  <label htmlFor="student-full-name" className="block text-xs sm:text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
                     <span className="text-red-500 font-black">*</span> HỌ VÀ TÊN HỌC SINH
                   </label>
                   <div className="relative">
                     <input
+                      id="student-full-name"
                       type="text"
                       value={fullName}
                       onChange={(e) => {
@@ -804,11 +807,12 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
 
                 {/* Ô 2: Trường tiểu học */}
                 <div className="relative">
-                  <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                  <label htmlFor="student-school-name" className="block text-xs sm:text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
                     <span className="text-red-500 font-black">*</span> TRƯỜNG TIỂU HỌC
                   </label>
                   <div className="relative">
                     <input
+                      id="student-school-name"
                       type="text"
                       value={schoolName}
                       onFocus={() => setShowSuggestions(true)}
@@ -859,11 +863,12 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
 
                 {/* Ô 3: Lớp */}
                 <div className="space-y-2">
-                  <label className="block text-xs sm:text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                  <label htmlFor="student-class-name" className="block text-xs sm:text-sm font-bold text-slate-700 mb-1 flex items-center gap-1.5">
                     <span className="text-red-500 font-black">*</span> LỚP HỌC
                   </label>
                   <div className="relative">
                     <input
+                      id="student-class-name"
                       type="text"
                       value={className}
                       onChange={(e) => {
@@ -959,10 +964,11 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                        <label htmlFor="student-create-pin" className="block text-[11px] font-bold text-slate-600 mb-1">
                           <span className="text-red-500">*</span> Mã PIN (6 chữ số)
                         </label>
                         <input
+                          id="student-create-pin"
                           type={showPin ? 'text' : 'password'}
                           inputMode="numeric"
                           pattern="\d{6}"
@@ -979,10 +985,11 @@ export const StudentProfileModal: React.FC<StudentProfileModalProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                        <label htmlFor="student-confirm-pin" className="block text-[11px] font-bold text-slate-600 mb-1">
                           <span className="text-red-500">*</span> Nhập lại mã PIN
                         </label>
                         <input
+                          id="student-confirm-pin"
                           type={showPin ? 'text' : 'password'}
                           inputMode="numeric"
                           pattern="\d{6}"

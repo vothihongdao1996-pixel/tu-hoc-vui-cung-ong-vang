@@ -81,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFE066] via-[#FFC107] to-[#FF8A34] border-2 border-[#FFC107] shadow-xs group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center">
             {!brandAvatarFailed ? (
               <img
-                src="/assets/home/mascot-ong-vang-3d.webp"
+                src="/assets/home/mascot-ong-vang-gen.webp"
                 alt="Biểu tượng Ong Vàng 3D"
                 referrerPolicy="no-referrer"
                 onError={() => setBrandAvatarFailed(true)}

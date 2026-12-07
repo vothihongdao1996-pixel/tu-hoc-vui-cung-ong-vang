@@ -10,7 +10,6 @@ import crypto from 'crypto';
 import { spawn } from 'child_process';
 import dotenv from 'dotenv';
 import fs from 'fs';
-import { GoogleGenAI } from '@google/genai';
 
 dotenv.config();
 
@@ -286,7 +285,7 @@ interface ServerGameResultRecord {
 const SERVER_RESULTS: ServerGameResultRecord[] = [];
 
 // ==================== DISK PERSISTENCE ENGINE ====================
-const isVercelRuntime = Boolean(process.env.VERCEL);
+const isVercelRuntime = Boolean(process.env.VERCEL || process.env.VERCEL_URL);
 const DATA_DIR = isVercelRuntime
   ? path.join('/tmp', 'ongvang_server_data')
   : path.join(__dirname, 'server_data');
@@ -321,6 +320,62 @@ function loadOrCreateSessionSecret(): string {
 }
 
 const SESSION_SECRET = loadOrCreateSessionSecret();
+
+// Load large/optional SDKs only for routes that need them. This keeps the
+// serverless function's cold start small and avoids loading unused services.
+let firebaseAdminPromise: Promise<{
+  auth: any;
+  firestore: any;
+}> | null = null;
+
+async function getFirebaseAdmin() {
+  if (!firebaseAdminPromise) {
+    firebaseAdminPromise = (async () => {
+      const rawServiceAccount = String(process.env.FIREBASE_ADMIN_SERVICE_ACCOUNT_JSON || '').trim();
+      if (!rawServiceAccount) {
+        throw new Error('Thiếu FIREBASE_ADMIN_SERVICE_ACCOUNT_JSON. Hãy cấu hình Firebase Admin secret trên máy chủ.');
+      }
+
+      let serviceAccount: Record<string, any>;
+      try {
+        serviceAccount = JSON.parse(rawServiceAccount);
+      } catch {
+        throw new Error('FIREBASE_ADMIN_SERVICE_ACCOUNT_JSON không phải JSON hợp lệ.');
+      }
+
+      const [{ cert, getApps, initializeApp }, { getAuth }, { getFirestore }] = await Promise.all([
+        import('firebase-admin/app'),
+        import('firebase-admin/auth'),
+        import('firebase-admin/firestore'),
+      ]);
+      const app = getApps()[0] || initializeApp({ credential: cert(serviceAccount) });
+      return { auth: getAuth(app), firestore: getFirestore(app) };
+    })().catch((err) => {
+      firebaseAdminPromise = null;
+      throw err;
+    });
+  }
+  return firebaseAdminPromise;
+}
+
+function deriveStudentInternalCredential(studentId: string, pin: string): string {
+  const normalizedCode = String(studentId || '').trim().toLowerCase();
+  const projectId = FIREBASE_PROJECT_ID || String(process.env.FIREBASE_PROJECT_ID || '').trim();
+  if (!projectId) throw new Error('Thiếu Firebase projectId trong cấu hình ứng dụng.');
+  const salt = `ongvang-g1-pin-v1::${projectId}::${normalizedCode}`;
+  const password = `${normalizedCode}::${pin}`;
+  const derived = crypto.pbkdf2Sync(password, salt, 120000, 32, 'sha256').toString('base64url');
+  return `Ov1!${derived}`;
+}
+
+function generateStudentPin(): string {
+  const blocked = new Set(['000000', '111111', '222222', '333333', '444444', '555555', '666666', '777777', '888888', '999999', '123456', '654321', '012345', '543210', '121212', '112233', '123123']);
+  let pin = '';
+  do {
+    pin = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
+  } while (blocked.has(pin));
+  return pin;
+}
 
 // Persisted author passkey hashes (preserved intact across restarts)
 const AUTHORIZED_HASHES = new Set<string>([
@@ -1449,6 +1504,130 @@ app.post('/api/teachers/sync', (req: Request, res: Response) => {
     syncedTeachers: synced,
     teachers: SERVER_TEACHERS.map(sanitizeTeacher),
   });
+});
+
+// Provision student PIN accounts from a teacher's class roster. PINs are only
+// returned once in this response and are never stored in Firestore or logs.
+app.post('/api/teacher/students/bulk', async (req: Request, res: Response) => {
+  const auth = requireAuth(req, res);
+  if (!auth) return;
+
+  const classId = String(req.body?.classId || '').trim();
+  const incomingStudents = req.body?.students;
+  const targetClass = SERVER_CLASSES.find((item) => item.id === classId);
+  if (!targetClass) return res.status(400).json({ error: 'Không tìm thấy lớp học đã chọn.' });
+  if (!isTeacherAssignedToClass(auth.teacher, targetClass.id, targetClass.name, targetClass.schoolId, targetClass.schoolName)) {
+    return res.status(403).json({ error: 'Tài khoản của bạn không được phân công vào lớp này.' });
+  }
+  if (!Array.isArray(incomingStudents) || incomingStudents.length < 1 || incomingStudents.length > 100) {
+    return res.status(400).json({ error: 'Danh sách phải có từ 1 đến 100 học sinh.' });
+  }
+
+  const seenIds = new Set<string>();
+  const normalizedStudents: Array<{ studentId: string; fullName: string }> = [];
+  for (const row of incomingStudents) {
+    const studentId = String(row?.studentId || '').trim().toUpperCase();
+    const fullName = String(row?.fullName || '').trim().replace(/\s+/g, ' ');
+    if (!/^[A-Z0-9_-]{3,40}$/.test(studentId) || fullName.length < 2 || fullName.length > 120) {
+      return res.status(400).json({ error: 'Một dòng có mã đăng nhập hoặc họ tên không hợp lệ.' });
+    }
+    if (seenIds.has(studentId)) return res.status(400).json({ error: `Mã đăng nhập bị lặp trong file: ${studentId}.` });
+    seenIds.add(studentId);
+    normalizedStudents.push({ studentId, fullName });
+  }
+
+  let firebaseAdmin: Awaited<ReturnType<typeof getFirebaseAdmin>>;
+  try {
+    firebaseAdmin = await getFirebaseAdmin();
+  } catch (err: any) {
+    return res.status(503).json({ error: err?.message || 'Firebase Admin chưa được cấu hình trên máy chủ.' });
+  }
+
+  const created: Array<{ studentId: string; fullName: string; pin: string }> = [];
+  const failed: Array<{ studentId: string; fullName: string; error: string }> = [];
+  for (const row of normalizedStudents) {
+    const pin = generateStudentPin();
+    let assignedStudentId = row.studentId;
+    let userRecord: any = null;
+    try {
+      const createAuthUser = (studentId: string) => firebaseAdmin.auth.createUser({
+        email: `stu-${studentId.toLowerCase()}@hs.ongvang.local`,
+        password: deriveStudentInternalCredential(studentId, pin),
+        displayName: row.fullName,
+        disabled: false,
+      });
+      try {
+        userRecord = await createAuthUser(assignedStudentId);
+      } catch (err: any) {
+        if (!String(err?.code || '').includes('email-already-exists')) throw err;
+        // Firebase synthetic email addresses are global. Keep the agreed
+        // STT-name login by default, adding a short class suffix only when a
+        // different class already owns the same code.
+        const classHash = crypto.createHash('sha1').update(`${targetClass.schoolId}/${targetClass.id}`).digest('hex').slice(0, 5).toUpperCase();
+        assignedStudentId = `${row.studentId.slice(0, 34)}-${classHash}`;
+        userRecord = await createAuthUser(assignedStudentId);
+      }
+      await firebaseAdmin.firestore.collection('students').doc(userRecord.uid).create({
+        authUid: userRecord.uid,
+        studentId: assignedStudentId,
+        fullName: row.fullName,
+        schoolId: targetClass.schoolId,
+        schoolName: targetClass.schoolName,
+        classId: targetClass.id,
+        className: targetClass.name,
+        starsCount: 0,
+        completedGames: [],
+        completedRoundsCount: 0,
+        parentNoticeAccepted: true,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+      created.push({ ...row, studentId: assignedStudentId, pin });
+    } catch (err: any) {
+      if (userRecord?.uid) {
+        await firebaseAdmin.auth.deleteUser(userRecord.uid).catch(() => {});
+      }
+      const errorCode = String(err?.code || '');
+      failed.push({
+        ...row,
+        error: errorCode.includes('email-already-exists') || errorCode.includes('already-exists')
+          ? 'Mã đăng nhập này đã tồn tại.'
+          : 'Chưa tạo được tài khoản; vui lòng thử lại.',
+      });
+    }
+  }
+  return res.status(200).json({ created, failed });
+});
+
+app.post('/api/teacher/students/:uid/reset-pin', async (req: Request, res: Response) => {
+  const auth = requireAuth(req, res);
+  if (!auth) return;
+  const uid = String(req.params.uid || '').trim();
+  if (!uid || uid.length > 128) return res.status(400).json({ error: 'Mã hồ sơ không hợp lệ.' });
+
+  let firebaseAdmin: Awaited<ReturnType<typeof getFirebaseAdmin>>;
+  try {
+    firebaseAdmin = await getFirebaseAdmin();
+  } catch (err: any) {
+    return res.status(503).json({ error: err?.message || 'Firebase Admin chưa được cấu hình trên máy chủ.' });
+  }
+
+  try {
+    const profileRef = firebaseAdmin.firestore.collection('students').doc(uid);
+    const snapshot = await profileRef.get();
+    if (!snapshot.exists) return res.status(404).json({ error: 'Không tìm thấy hồ sơ học sinh.' });
+    const profile = snapshot.data() || {};
+    if (!isTeacherAssignedToClass(auth.teacher, profile.classId, profile.className, profile.schoolId, profile.schoolName)) {
+      return res.status(403).json({ error: 'Bạn không có quyền đặt lại PIN cho học sinh này.' });
+    }
+    const pin = generateStudentPin();
+    await firebaseAdmin.auth.updateUser(uid, {
+      password: deriveStudentInternalCredential(String(profile.studentId || ''), pin),
+    });
+    return res.status(200).json({ studentId: String(profile.studentId || ''), fullName: String(profile.fullName || ''), pin });
+  } catch {
+    return res.status(500).json({ error: 'Chưa đặt lại được PIN; vui lòng thử lại.' });
+  }
 });
 
 // Update Teacher Assignment / Role
@@ -3980,6 +4159,7 @@ app.post('/api/ai/generate', async (req: Request, res: Response) => {
   // 1. Attempt Gemini 3.8 Flash Generation if API Key Available
   if (apiKey) {
     try {
+      const { GoogleGenAI } = await import('@google/genai');
       const ai = new GoogleGenAI();
       const isMath7Addition =
         effectiveGameId === 'math-7' ||

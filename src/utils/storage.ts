@@ -1885,7 +1885,7 @@ export async function fetchOnlineAssignments(params?: {
   classId?: string;
   className?: string;
   teacherId?: string;
-}): Promise<AssignmentItem[]> {
+}, options: { strict?: boolean } = {}): Promise<AssignmentItem[]> {
   try {
     const fsList = isFirebaseSuperAdminSignedIn()
       ? await fetchAllAssignmentsForAdminFromFirestore()
@@ -1911,7 +1911,13 @@ export async function fetchOnlineAssignments(params?: {
         return true;
       });
     }
-  } catch {
+    if (options.strict && Array.isArray(fsList)) {
+      localStorage.setItem(STORAGE_KEYS.ASSIGNMENTS, JSON.stringify([]));
+      notifyAssignmentsUpdated();
+      return [];
+    }
+  } catch (err) {
+    if (options.strict) throw err;
     // Fallback to Express server below
   }
   try {
@@ -1929,6 +1935,11 @@ export async function fetchOnlineAssignments(params?: {
     if (res.ok) {
       const serverList: AssignmentItem[] = await res.json();
       if (Array.isArray(serverList)) {
+        if (options.strict) {
+          localStorage.setItem(STORAGE_KEYS.ASSIGNMENTS, JSON.stringify(serverList));
+          notifyAssignmentsUpdated();
+          return serverList;
+        }
         const local = getAssignments();
         const map = new Map<string, AssignmentItem>();
         serverList.forEach((a) => map.set(a.id, a));
@@ -1943,7 +1954,12 @@ export async function fetchOnlineAssignments(params?: {
         return serverList;
       }
     }
+    if (options.strict) {
+      const payload = await res.json().catch(() => null);
+      throw new Error(payload?.error || `Máy chủ không tải được bài tập (HTTP ${res.status}).`);
+    }
   } catch (err) {
+    if (options.strict) throw err;
     console.warn('Could not fetch online assignments, using local cache:', err);
   }
   return getAssignments(params);

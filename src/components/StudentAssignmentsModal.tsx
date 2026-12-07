@@ -51,17 +51,22 @@ export const StudentAssignmentsModal: React.FC<StudentAssignmentsModalProps> = (
   onPlayAssignment,
 }) => {
   const [syncVersion, setSyncVersion] = useState(0);
+  const [syncStatus, setSyncStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [syncError, setSyncError] = useState('');
+  const [reloadCount, setReloadCount] = useState(0);
 
   useEffect(() => {
     if (!isOpen || !student) return;
     let active = true;
+    setSyncStatus('loading');
+    setSyncError('');
     Promise.all([
       fetchOnlineAssignments({
         schoolId: student.schoolId,
         classId: student.classId,
         schoolName: student.schoolName,
         className: student.className,
-      }),
+      }, { strict: true }),
       fetchOnlineSubmissions({
         studentId: student.id,
         schoolId: student.schoolId,
@@ -77,13 +82,21 @@ export const StudentAssignmentsModal: React.FC<StudentAssignmentsModalProps> = (
       }),
     ])
       .then(() => {
-        if (active) setSyncVersion((v) => v + 1);
+        if (active) {
+          setSyncVersion((v) => v + 1);
+          setSyncStatus('ready');
+        }
       })
-      .catch(() => {});
+      .catch((err: any) => {
+        if (active) {
+          setSyncStatus('error');
+          setSyncError(err?.message || 'Chưa tải được danh sách bài tập. Kiểm tra kết nối rồi thử lại.');
+        }
+      });
     return () => {
       active = false;
     };
-  }, [isOpen, student?.id, student?.schoolId, student?.classId, student?.schoolName, student?.className]);
+  }, [isOpen, student?.id, student?.schoolId, student?.classId, student?.schoolName, student?.className, reloadCount]);
 
   if (!isOpen) return null;
 
@@ -190,7 +203,19 @@ export const StudentAssignmentsModal: React.FC<StudentAssignmentsModalProps> = (
               </span>
             </div>
 
-            {assignments.length === 0 ? (
+            {syncStatus === 'loading' ? (
+              <div role="status" className="p-8 text-center bg-white rounded-3xl border-2 border-dashed border-amber-200 space-y-3">
+                <span className="text-3xl">🐝</span>
+                <p className="text-sm font-bold text-slate-700">Ong Vàng đang tải bài cô giao…</p>
+              </div>
+            ) : syncStatus === 'error' ? (
+              <div role="alert" className="p-6 text-center bg-rose-50 rounded-3xl border-2 border-rose-200 space-y-3">
+                <AlertCircle className="w-8 h-8 text-rose-500 mx-auto" />
+                <h4 className="text-base font-black text-rose-900">Chưa tải được bài tập</h4>
+                <p className="text-sm text-rose-800">{syncError}</p>
+                <button type="button" onClick={() => setReloadCount((value) => value + 1)} className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-black">Thử tải lại</button>
+              </div>
+            ) : assignments.length === 0 ? (
               <div className="p-8 text-center bg-white rounded-3xl border-2 border-dashed border-amber-200 space-y-3">
                 <span className="text-4xl">🎉</span>
                 <h4 className="text-base font-black text-slate-700">Chưa có bài tập mới!</h4>

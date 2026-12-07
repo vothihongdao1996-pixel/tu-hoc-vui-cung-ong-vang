@@ -9,7 +9,7 @@ interface CertificateModalProps {
   student: StudentProfile | null;
 }
 
-const MASCOT_3D_SRC = '/assets/home/mascot-ong-vang-3d.webp';
+const MASCOT_3D_SRC = '/assets/home/mascot-ong-vang-gen.webp';
 
 export const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onClose, student }) => {
   const [mascotFailed, setMascotFailed] = useState(false);
@@ -17,6 +17,8 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onCl
   if (!isOpen || !student) return null;
 
   const starsCount = student.starsCount || 0;
+  const completedRounds = student.completedRoundsCount ?? student.progressSummary?.totalRounds ?? 0;
+  const hasLearningHistory = completedRounds > 0 || (student.completedGames?.length || 0) > 0 || starsCount > 0;
 
   const handlePrint = () => {
     sound.playPop();
@@ -66,7 +68,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onCl
 
           {/* Main Title */}
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#7C2D12] uppercase tracking-wide">
-            ONG VÀNG KHEN BÉ
+            {hasLearningHistory ? 'ONG VÀNG KHEN BÉ' : 'CÙNG ONG VÀNG BẮT ĐẦU'}
           </h2>
 
           {/* Real Student Info (Name, Class, School) */}
@@ -93,17 +95,23 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ isOpen, onCl
           {/* Warm Praise Message from Ong Vàng */}
           <div className="p-4 rounded-2xl bg-[#FFF9E6]/90 border border-[#FDE68A] max-w-lg mx-auto space-y-2.5">
             <p className="text-sm sm:text-[15px] text-slate-800 font-semibold leading-relaxed">
-              Bé đã chăm chỉ luyện tập, tích cực tham gia các trò chơi học tập và khám phá nhiều kiến thức bổ ích.
+              {hasLearningHistory
+                ? `Bé đã hoàn thành ${completedRounds} lượt học và tích lũy ${starsCount} ngôi sao. Mỗi lần luyện tập đều giúp bé tiến bộ thêm!`
+                : 'Ong Vàng đã sẵn sàng đồng hành cùng bé. Hãy chọn một trò chơi để bắt đầu khám phá Toán và Tiếng Việt nhé!'}
             </p>
             <p className="text-sm sm:text-[15px] text-[#9A3412] font-extrabold leading-relaxed">
-              “Ong Vàng khen bé! Hãy tiếp tục cố gắng và cùng Ong Vàng khám phá nhiều điều thú vị nhé!”
+              {hasLearningHistory
+                ? '“Ong Vàng khen bé! Hãy tiếp tục cố gắng và cùng Ong Vàng khám phá nhiều điều thú vị nhé!”'
+                : '“Mỗi chuyến học bắt đầu bằng một bước nhỏ. Mình cùng thử nhé!”'}
             </p>
           </div>
 
           {/* Auto-Generated Footer Note */}
           <div className="pt-3.5 border-t border-amber-200/80 text-[11px] sm:text-xs text-slate-500">
             <p className="font-semibold text-slate-600">
-              Lời khen được tạo tự động từ kết quả luyện tập của bé trong ứng dụng Học vui cùng Ong Vàng.
+              {hasLearningHistory
+                ? 'Thành tích được tổng hợp từ dữ liệu học tập của bé trong ứng dụng Học vui cùng Ong Vàng.'
+                : 'Thông điệp chào mừng được tạo cho hồ sơ mới của bé trong ứng dụng Học vui cùng Ong Vàng.'}
             </p>
           </div>
         </div>

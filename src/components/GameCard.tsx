@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Play, BookOpen, Calculator } from 'lucide-react';
 import { GameDefinition, DifficultyLevel, Semester } from '../types';
+import { getGeneratedGameArtwork } from '../utils/generatedGameArtwork';
 import {
   getGameDescriptionForSemester,
   getGameDisplayNumberForSemester,
@@ -118,7 +119,7 @@ export const GameCard: React.FC<GameCardProps> = ({
   const resolvedDisplayNumber = displayNumber ?? getGameDisplayNumberForSemester(game, semester);
 
   const isMath = game.subject === 'math';
-  const artworkSrc = `/assets/games/${game.id}.svg`;
+  const artworkSrc = getGeneratedGameArtwork(game.id);
 
   return (
     <article
@@ -147,7 +148,7 @@ export const GameCard: React.FC<GameCardProps> = ({
               decoding="async"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
-              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+              className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">

@@ -178,6 +178,31 @@ export default function App() {
   const [isAssignmentsModalOpen, setIsAssignmentsModalOpen] = useState(false);
   const [currentAssignment, setCurrentAssignment] = useState<AssignmentItem | null>(null);
   const [assignmentSyncTick, setAssignmentSyncTick] = useState(0);
+  const [ttsStatus, setTtsStatus] = useState<{ text: string; progress: number | null } | null>(null);
+
+  useEffect(() => {
+    let dismissTimer: number | undefined;
+    const handleTtsStatus = (event: Event) => {
+      const detail = (event as CustomEvent<{ text?: string; progress?: number | null }>).detail;
+      if (!detail?.text) return;
+      const text = detail.text
+        .replace('Downloading model', 'Đang tải giọng đọc tiếng Việt')
+        .replace('Initializing WASM session (1 thread)...', 'Đang khởi động giọng đọc trên thiết bị…')
+        .replace('Warming up WASM JIT...', 'Đang chuẩn bị giọng đọc…')
+        .replace('Loading cached model...', 'Đang mở giọng đọc đã lưu trên máy…')
+        .replace('Fetching model from Hugging Face...', 'Đang tải mô hình giọng đọc…');
+      setTtsStatus({ text, progress: detail.progress ?? null });
+      if (dismissTimer) window.clearTimeout(dismissTimer);
+      if (/sẵn sàng|chưa sẵn sàng|không tải được|quá thời gian/i.test(text)) {
+        dismissTimer = window.setTimeout(() => setTtsStatus(null), 5000);
+      }
+    };
+    window.addEventListener('ongvang-tts-status', handleTtsStatus);
+    return () => {
+      window.removeEventListener('ongvang-tts-status', handleTtsStatus);
+      if (dismissTimer) window.clearTimeout(dismissTimer);
+    };
+  }, []);
 
   // Initialize saved profile, custom font, cloud author info, question overrides, and persistent student auth session
   useEffect(() => {
@@ -557,6 +582,27 @@ export default function App() {
         activeAssignmentCount={activeAssignmentCount}
         onNavigateToTeacherPortal={() => navigateTo('/giao-vien')}
       />
+
+      {ttsStatus && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed right-4 top-[76px] z-[90] w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-amber-200 bg-white/95 px-4 py-3 shadow-xl backdrop-blur"
+        >
+          <p className="text-sm font-bold text-amber-950">{ttsStatus.text}</p>
+          {ttsStatus.progress !== null && ttsStatus.progress < 1 && (
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-amber-100">
+              <div
+                className="h-full rounded-full bg-amber-500 transition-[width]"
+                style={{ width: `${Math.max(2, Math.min(100, ttsStatus.progress * 100))}%` }}
+              />
+            </div>
+          )}
+          {ttsStatus.text.includes('Đang tải') && (
+            <p className="mt-1 text-xs text-slate-600">Chỉ tải mô hình lần đầu; câu nói được xử lý ngay trên máy.</p>
+          )}
+        </div>
+      )}
 
       {/* Main App Content Viewport */}
       <main className="relative z-0 grow max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 pb-6 sm:pt-7 sm:pb-8 flex flex-col">
