@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 288" width="480" height="288" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="62%" stop-color="#EBFBF3"/>
+      <stop offset="100%" stop-color="#D5F4E5"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#45C98A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#45C98A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D8F3E5"/>
+      <stop offset="100%" stop-color="#BCE8D4"/>
+    </linearGradient>
+    <linearGradient id="woodTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F6E2BE"/>
+    </linearGradient>
+    <linearGradient id="honey3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="55%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#E69500"/>
+    </linearGradient>
+    <linearGradient id="orange3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB26B"/>
+      <stop offset="55%" stop-color="#FF8A34"/>
+      <stop offset="100%" stop-color="#D95D0B"/>
+    </linearGradient>
+    <linearGradient id="sky3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BE0FF"/>
+      <stop offset="55%" stop-color="#4DBBF5"/>
+      <stop offset="100%" stop-color="#1E88C9"/>
+    </linearGradient>
+    <linearGradient id="mint3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7EE8B7"/>
+      <stop offset="55%" stop-color="#45C98A"/>
+      <stop offset="100%" stop-color="#219660"/>
+    </linearGradient>
+    <linearGradient id="teal3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69D6C4"/>
+      <stop offset="55%" stop-color="#26A69A"/>
+      <stop offset="100%" stop-color="#147369"/>
+    </linearGradient>
+    <linearGradient id="lavender3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7C8FF"/>
+      <stop offset="55%" stop-color="#A889F4"/>
+      <stop offset="100%" stop-color="#7957D6"/>
+    </linearGradient>
+    <radialGradient id="appleRed" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF7A7A"/>
+      <stop offset="45%" stop-color="#EE3B3B"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </radialGradient>
+    <radialGradient id="goldSphere" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF2A6"/>
+      <stop offset="50%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </radialGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5C3D0C" flood-opacity="0.16"/>
+    </filter>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1E3A2F" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <!-- Sunlit studio background -->
+  <rect width="480" height="288" fill="url(#bg)"/>
+  <ellipse cx="240" cy="96" rx="220" ry="120" fill="url(#sunGlow)"/>
+  <!-- Soft rounded classroom tabletop -->
+  <path d="M 0 214 Q 240 202 480 214 L 480 288 L 0 288 Z" fill="url(#desk)"/>
+  <path d="M 0 214 Q 240 202 480 214" stroke="#96D8B8" stroke-width="2.5" stroke-opacity="0.45" fill="none"/>
+  <!-- Soft decorative corner sparkles -->
+  <circle cx="46" cy="46" r="6" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="436" cy="52" r="8" fill="#FFFFFF" opacity="0.55"/>
+  
+      <!-- 5 Vietnamese tone marks hovering above base word ba -> bà -->
+      <g filter="url(#softShadow)">
+    <rect x="64" y="58" width="54" height="56" rx="14" fill="#1B7E52"/>
+    <rect x="64" y="52" width="54" height="56" rx="14" fill="url(#mint3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="70" y="56" width="42" height="12.32" rx="8" fill="#FFFFFF" opacity="0.32"/>
+    <!-- Dấu huyền đặt trên âm chính -->
+    <line x1="82" y1="67" x2="100" y2="83" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round"/>
+    <line x1="79" y1="95" x2="103" y2="95" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+  </g><g filter="url(#softShadow)">
+    <rect x="142" y="58" width="54" height="56" rx="14" fill="#B84C07"/>
+    <rect x="142" y="52" width="54" height="56" rx="14" fill="url(#orange3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="148" y="56" width="42" height="12.32" rx="8" fill="#FFFFFF" opacity="0.32"/>
+    <!-- Dấu sắc đặt trên âm chính -->
+    <line x1="178" y1="67" x2="160" y2="83" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round"/>
+    <line x1="157" y1="95" x2="181" y2="95" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+  </g><g filter="url(#softShadow)">
+    <rect x="220" y="58" width="54" height="56" rx="14" fill="#1B6FA8"/>
+    <rect x="220" y="52" width="54" height="56" rx="14" fill="url(#sky3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="226" y="56" width="42" height="12.32" rx="8" fill="#FFFFFF" opacity="0.32"/>
+    <!-- Dấu hỏi chuẩn tiếng Việt (nét móc trên, KHÔNG có dấu chấm như dấu ?) -->
+    <path d="M 240 69 C 240 62, 255 62, 255 71 C 255 77, 246 78, 246 86" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round" fill="none"/>
+    <line x1="235" y1="95" x2="259" y2="95" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+  </g><g filter="url(#softShadow)">
+    <rect x="298" y="58" width="54" height="56" rx="14" fill="#6D28D9"/>
+    <rect x="298" y="52" width="54" height="56" rx="14" fill="url(#lavender3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="304" y="56" width="42" height="12.32" rx="8" fill="#FFFFFF" opacity="0.32"/>
+    <!-- Dấu ngã chuẩn tiếng Việt (nét lượn sóng mềm ngang) -->
+    <path d="M 311 79 C 315 69, 321 69, 325 75 C 329 81, 335 81, 339 71" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round" fill="none"/>
+    <line x1="313" y1="95" x2="337" y2="95" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+  </g><g filter="url(#softShadow)">
+    <rect x="376" y="58" width="54" height="56" rx="14" fill="#C87000"/>
+    <rect x="376" y="52" width="54" height="56" rx="14" fill="url(#honey3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="382" y="56" width="42" height="12.32" rx="8" fill="#FFFFFF" opacity="0.32"/>
+    <!-- Dấu nặng chuẩn tiếng Việt (dấu chấm đặt DƯỚI âm chính, không nhầm dấu chấm câu) -->
+    <line x1="391" y1="74" x2="415" y2="74" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+    <circle cx="403" cy="89" r="6" fill="#FFFFFF"/>
+  </g>
+      <g filter="url(#softShadow)">
+    <rect x="88" y="152" width="118" height="84" rx="20" fill="#CBD5E1"/>
+    <rect x="88" y="146" width="118" height="84" rx="20" fill="#FFFFFF" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="94" y="150" width="106" height="18.48" rx="14" fill="#FFFFFF" opacity="0.32"/>
+    <text x="147" y="203.64" text-anchor="middle" font-family="'Nunito', 'Quicksand', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-size="46" font-weight="900" fill="#334155">ba</text>
+    
+  </g>
+      <text x="240" y="200" text-anchor="middle" font-family="'Nunito', 'Quicksand', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-size="36" font-weight="900" fill="#23A36B">→</text>
+      <g filter="url(#softShadow)">
+    <rect x="274" y="152" width="118" height="84" rx="20" fill="#1B7E52"/>
+    <rect x="274" y="146" width="118" height="84" rx="20" fill="url(#mint3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="280" y="150" width="106" height="18.48" rx="14" fill="#FFFFFF" opacity="0.32"/>
+    <text x="333" y="203.64" text-anchor="middle" font-family="'Nunito', 'Quicksand', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-size="46" font-weight="900" fill="#FFF">bà</text>
+    
+  </g>
+    
+</svg>

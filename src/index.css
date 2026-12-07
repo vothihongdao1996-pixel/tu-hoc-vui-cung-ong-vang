@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-primary: 'UTM AVo', 'Nunito', 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+
+  body {
+    font-family: var(--font-primary);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes wing-flutter {
+  0%, 100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(-15deg) scaleY(0.7);
+  }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(180deg);
+  }
+}
+
+@keyframes wave-hand {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(8deg);
+  }
+  60% {
+    transform: rotate(-11deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}
+
+.animate-float {
+  animation: float-slow 3.5s ease-in-out infinite;
+}
+
+.animate-wing {
+  animation: wing-flutter 0.15s ease-in-out infinite alternate;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 2s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-wave-hand {
+  animation: wave-hand 2.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes math3-gentle-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+  88% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-math3-shake {
+  animation: math3-gentle-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-wing,
+  .animate-pulse-gentle,
+  .animate-sparkle,
+  .animate-wave-hand,
+  .animate-math3-shake {
+    animation: none !important;
+  }
+}
+
+/* Custom button 3D effect suitable for grade 1 kids */
+.btn-game-3d {
+  transition: all 0.15s ease;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-game-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom scrollbar for game cards */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fef3c7;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: #f59e0b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d97706;
+}
+
+/* ==================== CHUẨN HÓA CHỮ & SỐ MÔN TOÁN LỚP 1 ==================== */
+/* Câu hỏi chính: 24–28px điện thoại, 30–36px máy tính */
+.math-prompt-text {
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 800;
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .math-prompt-text {
+    font-size: 28px;
+  }
+}
+@media (min-width: 768px) {
+  .math-prompt-text {
+    font-size: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .math-prompt-text {
+    font-size: 34px;
+  }
+}
+
+/* Nội dung bài toán có lời văn: 24–28px điện thoại, 30–36px máy tính */
+.math-word-problem {
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+@media (min-width: 640px) {
+  .math-word-problem {
+    font-size: 27px;
+  }
+}
+@media (min-width: 768px) {
+  .math-word-problem {
+    font-size: 30px;
+  }
+}
+@media (min-width: 1024px) {
+  .math-word-problem {
+    font-size: 32px;
+  }
+}
+
+/* Chữ số lớn, phép tính, dãy số: 32–40px điện thoại, 44–56px máy tính */
+.math-number-display {
+  font-size: 34px;
+  line-height: 1.05;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 640px) {
+  .math-number-display {
+    font-size: 44px;
+  }
+}
+@media (min-width: 768px) {
+  .math-number-display {
+    font-size: 50px;
+  }
+}
+
+/* Chữ số trong phương án trả lời: 28–36px điện thoại, 36–48px máy tính */
+.math-option-digit {
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 640px) {
+  .math-option-digit {
+    font-size: 38px;
+  }
+}
+@media (min-width: 768px) {
+  .math-option-digit {
+    font-size: 44px;
+  }
+}
+
+/* Phép tính trong phương án trả lời (vd: 30 + 15 = 45) */
+.math-option-eq {
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 640px) {
+  .math-option-eq {
+    font-size: 28px;
+  }
+}
+@media (min-width: 768px) {
+  .math-option-eq {
+    font-size: 32px;
+  }
+}
+
+/* Phương án dạng chữ ngắn gọn / giờ / ngày / đơn vị đo */
+.math-option-label {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 900;
+}
+@media (min-width: 640px) {
+  .math-option-label {
+    font-size: 24px;
+  }
+}
+@media (min-width: 768px) {
+  .math-option-label {
+    font-size: 26px;
+  }
+}
+
+/* Nút Làm lại / Đếm lại nổi bật màu cam thân thiện cho học sinh lớp 1 */
+.math-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border-radius: 1rem;
+  background-color: #f97316;
+  border: 2px solid #ea580c;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 900;
+  box-shadow: 0 4px 0 rgba(194, 65, 12, 0.28), 0 6px 12px -2px rgba(249, 115, 22, 0.25);
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+  cursor: pointer;
+}
+.math-reset-btn:hover {
+  background-color: #ea580c;
+}
+.math-reset-btn:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 2px 0 rgba(194, 65, 12, 0.28);
+}
+

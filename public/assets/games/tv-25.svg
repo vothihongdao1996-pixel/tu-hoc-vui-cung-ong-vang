@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 288" width="480" height="288" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="62%" stop-color="#EBFBF3"/>
+      <stop offset="100%" stop-color="#D5F4E5"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#45C98A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#45C98A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D8F3E5"/>
+      <stop offset="100%" stop-color="#BCE8D4"/>
+    </linearGradient>
+    <linearGradient id="woodTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F6E2BE"/>
+    </linearGradient>
+    <linearGradient id="honey3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="55%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#E69500"/>
+    </linearGradient>
+    <linearGradient id="orange3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB26B"/>
+      <stop offset="55%" stop-color="#FF8A34"/>
+      <stop offset="100%" stop-color="#D95D0B"/>
+    </linearGradient>
+    <linearGradient id="sky3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BE0FF"/>
+      <stop offset="55%" stop-color="#4DBBF5"/>
+      <stop offset="100%" stop-color="#1E88C9"/>
+    </linearGradient>
+    <linearGradient id="mint3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7EE8B7"/>
+      <stop offset="55%" stop-color="#45C98A"/>
+      <stop offset="100%" stop-color="#219660"/>
+    </linearGradient>
+    <linearGradient id="teal3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69D6C4"/>
+      <stop offset="55%" stop-color="#26A69A"/>
+      <stop offset="100%" stop-color="#147369"/>
+    </linearGradient>
+    <linearGradient id="lavender3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7C8FF"/>
+      <stop offset="55%" stop-color="#A889F4"/>
+      <stop offset="100%" stop-color="#7957D6"/>
+    </linearGradient>
+    <radialGradient id="appleRed" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF7A7A"/>
+      <stop offset="45%" stop-color="#EE3B3B"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </radialGradient>
+    <radialGradient id="goldSphere" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF2A6"/>
+      <stop offset="50%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </radialGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5C3D0C" flood-opacity="0.16"/>
+    </filter>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1E3A2F" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <!-- Sunlit studio background -->
+  <rect width="480" height="288" fill="url(#bg)"/>
+  <ellipse cx="240" cy="96" rx="220" ry="120" fill="url(#sunGlow)"/>
+  <!-- Soft rounded classroom tabletop -->
+  <path d="M 0 214 Q 240 202 480 214 L 480 288 L 0 288 Z" fill="url(#desk)"/>
+  <path d="M 0 214 Q 240 202 480 214" stroke="#96D8B8" stroke-width="2.5" stroke-opacity="0.45" fill="none"/>
+  <!-- Soft decorative corner sparkles -->
+  <circle cx="46" cy="46" r="6" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="436" cy="52" r="8" fill="#FFFFFF" opacity="0.55"/>
+  
+      <!-- Speaker sending sound waves to accurate picture cards -->
+      <g filter="url(#softShadow)">
+        <rect x="48" y="96" width="84" height="92" rx="22" fill="url(#mint3d)" stroke="#FFF" stroke-width="3"/>
+        <circle cx="90" cy="142" r="24" fill="#065F46"/>
+        <circle cx="90" cy="142" r="10" fill="#A7F3D0"/>
+      </g>
+      <path d="M 152 118 Q 168 142 152 166" stroke="#20A678" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M 168 104 Q 190 142 168 180" stroke="#45C98A" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <g filter="url(#cardShadow)">
+        <rect x="210" y="54" width="218" height="80" rx="20" fill="#FFFFFF" stroke="#45C98A" stroke-width="4"/>
+      </g>
+      <g transform="translate(276,94) scale(0.9)">
+    <polygon points="-28,0 -44,-14 -44,14" fill="#38BDF8"/>
+    <ellipse cx="0" cy="0" rx="28" ry="18" fill="url(#sky3d)" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M -8 -16 Q 2 -26 12 -14" fill="#0284C7"/>
+    <circle cx="13" cy="-4" r="3.5" fill="#1E293B"/>
+    <circle cx="14" cy="-5" r="1.2" fill="#FFFFFF"/>
+    <path d="M 16 5 Q 20 8 24 4" stroke="#1E293B" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </g>
+      <text x="368" y="106" text-anchor="middle" font-family="'Nunito', 'Quicksand', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-size="32" font-weight="900" fill="#065F46">cá ✓</text>
+      <g filter="url(#cardShadow)">
+        <rect x="210" y="150" width="218" height="80" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+      </g>
+      <g opacity="1" filter="url(#softShadow)">
+    <ellipse cx="276" cy="215" rx="14.399999999999999" ry="4" fill="#78350F" opacity="0.16"/>
+    <path d="M 276 175.6 C 254 169, 251 203, 272 209.2 C 276 210.4, 276 210.4, 280 209.2 C 301 203, 298 169, 276 175.6 Z" fill="url(#appleRed)"/>
+    <ellipse cx="269.2" cy="185.6" rx="4.4" ry="7.199999999999999" transform="rotate(-20 269.2 185.6)" fill="#FFFFFF" opacity="0.38"/>
+    <path d="M 276 175.6 Q 279 165.6 283 164.4" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="284.4" cy="170.4" rx="6.800000000000001" ry="3.5999999999999996" transform="rotate(-24 284.4 170.4)" fill="url(#mint3d)"/>
+  </g>
+      <text x="368" y="200" text-anchor="middle" font-family="'Nunito', 'Quicksand', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-size="30" font-weight="900" fill="#64748B">táo</text>
+    
+</svg>

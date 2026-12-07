@@ -1,0 +1,945 @@
+# CÂU LỆNH XÂY DỰNG WEB APP GIÁO DỤC HOÀN TOÀN MỚI
+
+## I. VAI TRÒ VÀ MỤC TIÊU DỰ ÁN
+
+Bạn là nhóm chuyên gia gồm:
+- Chuyên gia giáo dục tiểu học am hiểu Chương trình GDPT 2018 và bộ sách Kết nối tri thức với cuộc sống.
+- Chuyên gia thiết kế trò chơi giáo dục tương tác cho trẻ 6–7 tuổi.
+- Chuyên gia ứng dụng trí tuệ nhân tạo trong giáo dục.
+- Chuyên gia thiết kế giao diện UI/UX.
+- Lập trình viên Full-stack React, TypeScript, Node.js và Firebase.
+- Chuyên gia bảo mật dữ liệu trẻ em và kiểm thử ứng dụng.
+
+Hãy xây dựng cho tôi một WEB APP HOÀN TOÀN MỚI, từ đầu, có đầy đủ mã nguồn, không chỉnh sửa, sao chép hoặc phụ thuộc vào bất kỳ Web App cũ nào.
+
+**TÊN CHÍNH THỨC:**
+
+HỌC VUI CÙNG ONG VÀNG – TỰ HỌC TOÁN VÀ TIẾNG VIỆT LỚP 1
+
+**KHẨU HIỆU:**
+
+Chủ động khám phá – Học vui mỗi ngày – Tự tin tiến bộ.
+
+**MỤC ĐÍCH:**
+
+Sản phẩm phục vụ đề tài sáng kiến kinh nghiệm:
+
+“Ứng dụng trí tuệ nhân tạo trong thiết kế website trò chơi học tập tương tác nhằm phát triển năng lực tự học cho học sinh lớp 1”.
+
+Web App phải có tính giáo dục, tính tương tác, khả năng tự học, khả năng đo lường kết quả và khả năng triển khai tại nhiều trường tiểu học.
+
+**YÊU CẦU CỐT LÕI:**
+
+1. Chỉ tạo MỘT WEB APP DUY NHẤT tích hợp cả hai môn Toán và Tiếng Việt lớp 1.
+2. Có 40 dạng trò chơi, gồm 20 trò Toán và 20 trò Tiếng Việt.
+3. Có ngân hàng câu hỏi phong phú, đặc biệt ưu tiên nội dung kiến thức ở các giai đoạn sau.
+4. Tất cả trò chơi phải hoạt động thực sự, có thể bấm chọn, kéo thả, tương tác và chấm điểm.
+5. Có nhân vật Ong Vàng hoạt hình 3D đồng hành.
+6. Có hình ảnh đẹp, tươi sáng, đầy màu sắc, âm thanh và chuyển động vui nhộn.
+7. Học sinh của bất kỳ trường tiểu học nào cũng có thể tham gia.
+8. Có hồ sơ học sinh, tài khoản giáo viên và hệ thống báo cáo kết quả.
+9. Có chức năng tải ảnh tác giả Web App sau khi xây dựng.
+10. Có công cụ AI hỗ trợ giáo viên tạo, kiểm tra và phân hóa nội dung học tập.
+
+Ưu tiên khả năng sử dụng thực tế, chính xác kiến thức, bảo vệ dữ liệu học sinh và vận hành ổn định.
+
+---
+
+## II. THIẾT KẾ GIAO DIỆN VÀ HÌNH ẢNH
+
+### 1. Phong cách tổng thể
+
+Thiết kế giao diện như một thế giới phiêu lưu học tập dành cho học sinh lớp 1.
+
+- Phong cách hoạt hình 3D chất lượng cao.
+- Nhân vật dễ thương, hình khối mềm mại, có chiều sâu.
+- Màu sắc chủ đạo: xanh dương, vàng tươi, cam, xanh lá, hồng pastel.
+- Hình ảnh sinh động nhưng không chói mắt.
+- Bố cục rõ ràng, tránh quá nhiều đồ vật chuyển động cùng lúc.
+- Các nút điều khiển lớn, bo tròn, có biểu tượng minh họa.
+- Chuyển cảnh nhẹ nhàng, không giật hoặc nhấp nháy mạnh.
+- Hiệu ứng ngôi sao, cầu vồng, bóng bay, pháo giấy nhẹ khi hoàn thành nhiệm vụ.
+- Có nút bật/tắt nhạc nền và hiệu ứng.
+- Không có quảng cáo, cửa sổ tiếp thị hoặc liên kết không phù hợp với trẻ em.
+
+Ưu tiên xây dựng nhiều bối cảnh khác nhau để mỗi khu vực học tập có dấu ấn riêng.
+
+### 2. Nhân vật Ong Vàng
+
+Thiết kế nhân vật xuyên suốt, thống nhất:
+
+- Chú ong màu vàng óng, sọc nâu.
+- Khuôn mặt tròn, mắt to, biểu cảm thân thiện.
+- Đôi cánh nhỏ trong suốt.
+- Có balo xanh, đôi giày nhỏ và phụ kiện học tập.
+- Giọng nói tiếng Việt trong sáng, dễ nghe.
+- Có các trạng thái: chào hỏi, hướng dẫn, suy nghĩ, khen ngợi, động viên, chúc mừng.
+- Ong Vàng không che câu hỏi, đáp án hoặc các nút bấm.
+
+Tạo nhân vật bằng hình ảnh hoặc hoạt ảnh tối ưu, sử dụng được trên điện thoại. Không bắt buộc dựng mô hình 3D thời gian thực nếu làm ứng dụng quá nặng.
+
+### 3. Hình ảnh trong các trò chơi
+
+Mỗi trò chơi phải có bối cảnh và hành động khác nhau, không chỉ đổi tên nhưng giữ nguyên giao diện trắc nghiệm.
+
+Sử dụng các bối cảnh:
+- Khu rừng phép thuật.
+- Vườn hoa chữ cái.
+- Lâu đài số học.
+- Đảo kho báu.
+- Chuyến tàu tri thức.
+- Đại dương kỳ diệu.
+- Nông trại vui vẻ.
+- Thành phố phép tính.
+- Siêu thị Ong Vàng.
+- Trạm không gian.
+- Khu vườn đọc sách.
+- Xưởng ghép hình.
+- Đường đua kiến thức.
+- Ngôi nhà đồng hồ.
+- Thế giới robot.
+
+Sử dụng hình minh họa trực quan, nhất quán về phong cách.
+
+Tối ưu kích thước hình ảnh, tải khi cần thiết, không để hiệu ứng 3D làm chậm thao tác.
+
+### 4. Phông chữ
+
+Phông chữ chủ đạo bắt buộc ưu tiên **UTM AVo**.
+
+Yêu cầu kỹ thuật:
+- Tạo chức năng quản trị để tải tệp phông UTM AVo hợp pháp.
+- Hỗ trợ định dạng font web như WOFF2, WOFF khi được cung cấp.
+- Sử dụng CSS @font-face.
+- Không tự nhận đã dùng đúng UTM AVo nếu chưa có tệp phông.
+- Có phông Unicode dự phòng dễ đọc.
+- Hiển thị đầy đủ dấu tiếng Việt.
+- Chữ rõ ràng, dễ nhận biết đối với học sinh lớp 1.
+- Nội dung bài tập khoảng 24–32px trên màn hình lớn, điều chỉnh theo thiết bị.
+- Hỗ trợ chữ thường, chữ hoa, số và dấu câu.
+- Đặc biệt kiểm tra các chữ ă, â, đ, ê, ô, ơ, ư cùng các dấu thanh.
+- Đối với hoạt động nhận diện mẫu chữ viết và tập viết, sử dụng mẫu chữ học đường phù hợp riêng, không mặc định phông UTM AVo là mẫu chữ tập viết.
+
+---
+
+## III. CẤU TRÚC WEBSITE
+
+### 1. Trang chào mừng
+
+Hiển thị:
+- Tên ứng dụng đầy đủ.
+- Nhân vật Ong Vàng.
+- Khẩu hiệu.
+- Nút "BẮT ĐẦU HỌC TẬP".
+- Nút "HƯỚNG DẪN".
+- Khu vực giới thiệu người thiết kế.
+
+### 2. Trang hồ sơ học sinh
+
+Có 3 ô bắt buộc:
+
+**HỌ VÀ TÊN HỌC SINH**
+
+**TRƯỜNG TIỂU HỌC**
+
+**LỚP**
+
+Yêu cầu:
+- Học sinh nhập họ tên tự do.
+- Trường học được nhập tự do, không giới hạn một trường.
+- Có danh sách gợi ý tên trường đã tồn tại, nhưng không bắt buộc phải chọn.
+- Chấp nhận các tên lớp như 1/1, 1A, 1B, 1.1...
+- Không cố định danh sách lớp 1/1 đến 1/26.
+- Kiểm tra ô trống và dữ liệu không hợp lệ.
+- Chuẩn hóa khoảng trắng, giữ nguyên dấu tiếng Việt.
+- Mỗi học sinh có mã định danh riêng.
+- Không phân biệt hồ sơ chỉ bằng họ tên vì có thể trùng tên.
+- Có cơ chế liên kết hồ sơ an toàn do giáo viên/phụ huynh hỗ trợ.
+- Không yêu cầu học sinh lớp 1 phải có email riêng.
+- Không thu thập thêm thông tin cá nhân không cần thiết.
+- Có hướng dẫn dành cho phụ huynh/người giám hộ về dữ liệu cần cung cấp.
+
+Sau khi nhập, hiển thị lời chào:
+
+"Xin chào bạn! Ong Vàng rất vui được đồng hành cùng bạn trong thế giới Toán và Tiếng Việt!"
+
+### 3. Trang chọn môn học
+
+Tạo hai cánh cửa lớn:
+
+**THẾ GIỚI TOÁN HỌC**
+- Màu chủ đạo vàng cam.
+- Nhân vật số, hình học, tàu số, lâu đài.
+- Dẫn đến 20 trò chơi môn Toán.
+
+**THẾ GIỚI TIẾNG VIỆT**
+- Màu chủ đạo xanh lá và hồng.
+- Hình ảnh sách mở, chữ cái, hoa, cầu vồng.
+- Dẫn đến 20 trò chơi môn Tiếng Việt.
+
+Có nút chuyển môn, quay lại trang chủ và xem hành trình học tập.
+
+---
+
+## IV. NỘI DUNG THEO CHƯƠNG TRÌNH 2018
+
+Sử dụng Chương trình GDPT 2018 và định hướng nội dung bộ sách Kết nối tri thức với cuộc sống lớp 1.
+
+Không thiết kế tùy tiện các kiến thức ngoài chương trình.
+
+Các câu hỏi cần có:
+- Môn học.
+- Chủ đề.
+- Tuần hoặc bài học.
+- Mạch kiến thức.
+- Yêu cầu cần đạt.
+- Dạng bài.
+- Mức độ.
+- Đáp án.
+- Hướng dẫn/gợi ý.
+- Trạng thái giáo viên đã duyệt.
+
+Cho phép giáo viên cập nhật mục lục, tuần học và phân phối chương trình.
+
+Nếu chưa có danh mục chính xác của bộ sách hoặc phân phối chương trình, không tự bịa tên bài. Hãy tạo cấu trúc có thể nhập hoặc tải dữ liệu được xác minh.
+
+Không sao chép nguyên văn hàng loạt văn bản, tranh ảnh hoặc bài đọc có bản quyền từ sách giáo khoa.
+
+Tạo nội dung mới tương ứng với mục tiêu học tập và yêu cầu cần đạt.
+
+Học sinh chỉ được giao bắt buộc những kiến thức đã học hoặc đã được giáo viên mở khóa.
+
+---
+
+## V. NGÂN HÀNG BÀI TẬP MÔN TIẾNG VIỆT
+
+**ĐẶC BIỆT ƯU TIÊN NỘI DUNG HỌC VẦN VÀ CÁC BÀI HỌC PHÍA SAU.**
+
+Phân bổ số lượng câu hỏi dự kiến:
+
+- 10%: Nhận diện âm, chữ cái đầu năm.
+- 45%: Vần, tiếng, từ ngữ.
+- 45%: Đọc câu, đọc hiểu, chính tả, viết, nghe hiểu và kể chuyện.
+
+Tỷ lệ này áp dụng cho quy mô ngân hàng câu hỏi, không áp đặt lên thời lượng dạy học.
+
+Các tuần đầu có lượng bài tập vừa đủ, dễ tiếp cận. Càng về sau, nội dung càng phong phú và đa dạng.
+
+### 20 trò chơi Tiếng Việt
+
+**Nhóm 1 – Vườn chữ cái**
+
+1. Tìm chữ cái bí mật: Nghe và tìm chữ cái được yêu cầu.
+2. Nghe âm – chọn chữ: Nghe âm mẫu, chọn chữ ghi âm phù hợp.
+3. Ghép chữ với hình ảnh: Chọn, ghép chữ hoặc tiếng với tranh.
+
+**Nhóm 2 – Khu rừng âm và vần**
+
+4. Ghép âm thành tiếng: Kéo thả âm đầu và vần, chọn dấu thanh phù hợp.
+5. Tìm vần phù hợp: Quan sát tranh hoặc nghe tiếng để chọn vần.
+6. Chọn tiếng có vần đã học: Tìm tiếng chứa âm hoặc vần mục tiêu.
+7. Dấu thanh kỳ diệu: Chọn, đặt dấu thanh phù hợp tạo tiếng có nghĩa.
+8. Chiếc máy đánh vần: Ghép và luyện đọc tiếng theo trình tự.
+9. Bắt lỗi chính tả: Tìm chữ, vần hoặc tiếng viết sai trong nội dung phù hợp.
+
+**Nhóm 3 – Khu vườn từ ngữ**
+
+10. Ghép tiếng thành từ: Kéo thả tiếng để tạo từ.
+11. Lật mảnh ghép đoán từ: Mở tranh và chọn từ phù hợp.
+12. Tìm từ theo tranh: Quan sát hình, chọn từ chính xác.
+13. Điền từ vào câu: Chọn từ giúp câu hoàn chỉnh, có nghĩa.
+
+**Nhóm 4 – Con đường luyện đọc**
+
+14. Xếp từ thành câu: Kéo thả từ theo đúng thứ tự.
+15. Luyện đọc câu ngắn: Đọc câu đã học, nghe mẫu khi cần.
+16. Vượt thử thách Tiếng Việt: Ôn tập tổng hợp theo tiến độ.
+17. Thám tử đọc hiểu: Đọc đoạn ngắn và trả lời câu hỏi.
+18. Tai nghe tinh tường: Nghe đoạn văn, câu chuyện ngắn và trả lời.
+19. Sắp xếp tranh kể chuyện: Sắp xếp tranh, kể nội dung theo khả năng.
+20. Bưu thiếp yêu thương: Chọn, sắp xếp hoặc viết từ, câu ngắn theo tình huống.
+
+### Yêu cầu về bài tập học vần
+
+Mỗi nhóm vần đã học cần có nhiều biến thể:
+- Nhận diện vần.
+- Nghe vần.
+- Ghép âm đầu với vần.
+- Ghép tiếng có dấu thanh.
+- Điền vần còn thiếu.
+- Tìm tiếng chứa vần.
+- Phân biệt vần dễ nhầm.
+- Ghép tiếng thành từ.
+- Chọn từ ứng với tranh.
+- Đọc câu chứa vần.
+- Hoàn thiện câu ngắn.
+- Ôn tập phối hợp nhiều vần đã học.
+
+Kiểm tra chặt chẽ âm đọc, tên chữ, cách ghép vần và chính tả.
+
+Không tạo tiếng vô nghĩa thành đáp án đúng, trừ khi bài học có mục đích rõ ràng về phân biệt tiếng có nghĩa.
+
+Không tự động đánh giá trẻ đọc đúng chỉ dựa vào việc trẻ bấm nút ghi âm. Nếu sử dụng nhận diện giọng nói, cần có kiểm chứng và cơ chế giáo viên đánh giá lại khi cần.
+
+---
+
+## VI. NGÂN HÀNG BÀI TẬP MÔN TOÁN
+
+**ƯU TIÊN NHIỀU BÀI TẬP Ở GIAI ĐOẠN SAU CỦA LỚP 1.**
+
+Phân bổ ngân hàng câu hỏi dự kiến:
+- 15%: Nhận biết số, hình và kiến thức đầu năm.
+- 25%: So sánh, cộng trừ, vận dụng trong phạm vi 10.
+- 60%: Số đến 100, phép tính theo chương trình, đo lường, thời gian, hình học và vận dụng thực tế.
+
+Các tỷ lệ chỉ định hướng xây dựng ngân hàng, không thay đổi yêu cầu cần đạt của chương trình.
+
+### 20 trò chơi Toán học
+
+**Nhóm 1 – Vườn số kỳ diệu**
+
+1. Bé vui đếm số: Đếm đồ vật và chọn số lượng.
+2. Tìm số còn thiếu: Hoàn thiện dãy số.
+3. Ghép số với nhóm đồ vật: Kéo số đến nhóm tương ứng.
+
+**Nhóm 2 – Rừng so sánh**
+
+4. Ai nhiều hơn, ai ít hơn?: So sánh hai nhóm đồ vật.
+5. Điền dấu so sánh: Chọn >, < hoặc =.
+6. Sắp xếp các số: Xếp theo thứ tự tăng dần, giảm dần.
+
+**Nhóm 3 – Thành phố phép tính**
+
+7. Thử tài cộng: Thực hiện phép cộng theo phạm vi đã học.
+8. Cao thủ trừ: Thực hiện phép trừ bằng số và hình ảnh.
+9. Tìm phép tính đúng: Chọn phép tính phù hợp với tranh.
+
+**Nhóm 4 – Đảo khám phá Toán học**
+
+10. Săn tìm hình học: Nhận biết hình vuông, tròn, tam giác, chữ nhật.
+11. Giải toán qua tranh: Lựa chọn phép tính và đáp số.
+12. Chinh phục thử thách Toán: Tổng hợp các nội dung đã học.
+
+**Nhóm 5 – Thành phố số và hình**
+
+13. Xây nhà số học: Phân tích, ghép số theo chục và đơn vị.
+14. Chuyến tàu số đến 100: Đọc, viết, so sánh và sắp xếp số.
+15. Bé làm kiến trúc sư: Nhận biết và ghép hình, khám phá hình khối.
+
+**Nhóm 6 – Nhà thám hiểm cuộc sống**
+
+16. Thước đo tài ba: Đo và đọc số đo độ dài theo đơn vị đã học.
+17. Đồng hồ kỳ diệu: Nhận biết giờ đúng.
+18. Lịch của bé: Nhận biết ngày trong tuần và thông tin đơn giản trên lịch.
+19. Robot tìm đường: Xác định vị trí, phương hướng tương đối.
+20. Siêu thị Ong Vàng: Vận dụng kiến thức đếm số, cộng trừ và tình huống thực tế phù hợp.
+
+### Yêu cầu về Toán học
+
+Tăng số lượng câu hỏi ở các nội dung:
+- Nhận biết số có hai chữ số.
+- Chục và đơn vị.
+- Số liền trước, liền sau.
+- So sánh các số đến 100.
+- Sắp xếp số.
+- Cộng trừ không nhớ trong phạm vi 100 theo tiến độ sách.
+- Điền số còn thiếu.
+- Phép tính phù hợp với tranh.
+- Toán có lời văn và tình huống thực tế.
+- Đo độ dài.
+- Xem đồng hồ.
+- Xem lịch.
+- Ghép hình.
+- Tổng hợp kiến thức cuối năm.
+
+Không tùy tiện đưa phép tính có nhớ, số vượt phạm vi hoặc đơn vị đo chưa học vào nội dung bắt buộc.
+
+---
+
+## VII. THIẾT KẾ CƠ CHẾ TRÒ CHƠI ĐA DẠNG
+
+Đây là một yêu cầu đặc biệt quan trọng.
+
+40 trò chơi phải có sự khác biệt thực sự về tương tác.
+
+Kết hợp các cơ chế:
+- Bấm chọn đáp án.
+- Kéo thả.
+- Ghép đôi.
+- Lật thẻ.
+- Mở ô cửa.
+- Tìm vật ẩn.
+- Ghép hình.
+- Xếp thứ tự.
+- Hoàn thiện đường đi.
+- Đua xe hoặc đua tàu bằng câu trả lời đúng.
+- Vòng quay nhiệm vụ.
+- Vượt chướng ngại vật.
+- Giải cứu nhân vật.
+- Thu thập kho báu.
+- Xây dựng công trình.
+- Điền chữ, số.
+- Nghe âm thanh và lựa chọn.
+- Tương tác trên bản đồ hành trình.
+- Sắp xếp tranh.
+- Hoàn thành nhiệm vụ trong bối cảnh mô phỏng.
+
+Mỗi trò phải có:
+1. Màn hình giới thiệu.
+2. Hướng dẫn ngắn.
+3. Nút nghe lại hướng dẫn.
+4. Câu hỏi và các đối tượng tương tác.
+5. Chấm kết quả đúng/sai.
+6. Gợi ý khi cần.
+7. Nút tiếp tục.
+8. Nút chơi lại.
+9. Kết quả cuối lượt.
+10. Nút về trang chủ.
+
+Không tạo 40 thẻ chỉ dẫn đến cùng một trò trắc nghiệm.
+
+Không tạo trò chơi chỉ có hình ảnh đẹp nhưng không tương tác được.
+
+Hỗ trợ kéo thả bằng chuột và thao tác cảm ứng trên điện thoại, máy tính bảng.
+
+Đối với người dùng không thuận tiện kéo thả, bổ sung phương án chọn bằng chạm hoặc bấm.
+
+---
+
+## VIII. ÂM THANH VÀ PHẢN HỒI
+
+Toàn bộ Web App sử dụng tiếng Việt.
+
+Ong Vàng có lời thoại ngắn, rõ ràng.
+
+Ví dụ:
+
+- "Xin chào! Chúng mình cùng học nhé!"
+- "Bạn đã sẵn sàng chưa?"
+- "Hãy chọn đáp án đúng nào!"
+- "Tuyệt vời! Bạn giỏi lắm!"
+- "Bạn hãy thử lại nhé!"
+- "Chúng mình cùng suy nghĩ thêm nào!"
+- "Hoan hô! Bạn đã hoàn thành thử thách!"
+
+Yêu cầu:
+- Âm thanh đúng được phát khi trả lời đúng.
+- Âm thanh sai nhẹ nhàng, không gây áp lực.
+- Không tự đọc liên tục khi học sinh đang thao tác.
+- Có nút nghe lại.
+- Có nút tắt tiếng.
+- Phát âm tiếng Việt rõ, tốc độ vừa phải.
+- Nội dung âm, vần, tiếng, từ nên sử dụng bản âm thanh được kiểm duyệt.
+- Không phụ thuộc hoàn toàn vào giọng đọc tự động của trình duyệt vì chất lượng có thể khác nhau.
+- Khi mất mạng hoặc dịch vụ âm thanh không hoạt động, phải có phương án dự phòng.
+
+---
+
+## IX. PHÁT TRIỂN NĂNG LỰC TỰ HỌC
+
+Thiết kế Web App để học sinh có thể tự lựa chọn, thực hiện, kiểm tra và điều chỉnh việc học.
+
+### 1. Chế độ LUYỆN TẬP
+
+- Có lời hướng dẫn.
+- Có nút nghe lại.
+- Có gợi ý khi làm sai.
+- Cho phép thử lại.
+- Có lời động viên.
+- Có thể luyện lại bài cũ.
+- Hiển thị tiến độ hoàn thành.
+
+### 2. Chế độ THỬ SỨC ĐỘC LẬP
+
+- Không hiển thị gợi ý trong lúc làm.
+- Không hiện đáp án trước khi kết thúc.
+- Ghi nhận đáp án lần đầu.
+- Chấm điểm sau lượt chơi.
+- Sau khi hoàn thành, giải thích nội dung cần luyện thêm.
+
+### 3. Chế độ BÀI CÔ GIAO
+
+Giáo viên có thể:
+- Chọn lớp.
+- Chọn môn.
+- Chọn tuần/bài học.
+- Chọn trò chơi.
+- Chọn số câu hỏi.
+- Thiết lập thời hạn khi cần.
+- Giao nhiệm vụ.
+- Theo dõi kết quả hoàn thành.
+
+Học sinh có mục "BÀI CÔ GIAO" dễ nhận biết.
+
+### 4. Ghi nhận tiến bộ
+
+Theo dõi:
+- Số lượt tự bắt đầu học.
+- Số trò chơi đã hoàn thành.
+- Số câu trả lời đúng lần đầu.
+- Số lần thử lại.
+- Số lần sử dụng gợi ý.
+- Thời gian thực hiện.
+- Điểm số trong các lần chơi.
+- Những nội dung cần củng cố.
+
+Không sử dụng một điểm số đơn lẻ để kết luận năng lực tự học. Cần có dữ liệu quá trình và quan sát của giáo viên.
+
+---
+
+## X. CƠ CHẾ PHÂN HÓA ĐỘ KHÓ
+
+Có ba mức:
+
+**MỨC 1 – NHẬN BIẾT**
+- Hình ảnh rõ.
+- Câu hỏi đơn giản.
+- Ít đáp án gây nhiễu.
+- Nhiều hỗ trợ trực quan.
+
+**MỨC 2 – THÔNG HIỂU**
+- Phối hợp nhiều kiến thức đã học.
+- Có bài ghép, phân loại, suy luận đơn giản.
+
+**MỨC 3 – VẬN DỤNG**
+- Tình huống thực tế.
+- Bài tập kết hợp kiến thức.
+- Nhiệm vụ nhiều bước phù hợp học sinh lớp 1.
+
+Không đồng nhất mức 3 với kiến thức vượt chương trình.
+
+Cho phép giáo viên điều chỉnh mức độ và học sinh luyện lại nội dung dễ khi cần.
+
+Có thuật toán gợi ý bài luyện tập dựa trên các nội dung thường làm sai.
+
+Không sử dụng AI để tự nâng độ khó vượt quá phần giáo viên đã mở.
+
+---
+
+## XI. NGÂN HÀNG CÂU HỎI VÀ AI HỖ TRỢ
+
+Tạo hệ thống quản lý câu hỏi độc lập với mã nguồn trò chơi.
+
+Mỗi câu hỏi cần có mã duy nhất và dữ liệu cấu trúc rõ ràng.
+
+Giáo viên có thể:
+- Tạo câu hỏi mới.
+- Sửa câu hỏi.
+- Thêm tranh.
+- Thêm âm thanh.
+- Chọn đáp án.
+- Thêm gợi ý.
+- Phân loại mức độ.
+- Gắn bài học.
+- Xem trước.
+- Duyệt.
+- Ẩn hoặc xuất bản.
+
+Có tính năng tải câu hỏi từ Excel/CSV theo mẫu, thông báo lỗi dữ liệu và xem trước trước khi nhập.
+
+**TÍNH NĂNG AI DÀNH CHO GIÁO VIÊN**
+
+Tạo nút "AI GỢI Ý BÀI TẬP".
+
+Giáo viên chọn:
+- Môn học.
+- Chủ đề.
+- Bài học.
+- Dạng trò chơi.
+- Kiến thức đã học.
+- Mức độ.
+- Số câu cần tạo.
+
+AI đề xuất câu hỏi, đáp án, gợi ý và hình ảnh phù hợp.
+
+AI chỉ tạo bản nháp. Giáo viên bắt buộc kiểm tra và duyệt trước khi học sinh sử dụng.
+
+Ưu tiên ngân hàng câu hỏi đã kiểm duyệt để trò chơi vận hành nhanh, ổn định, tiết kiệm chi phí.
+
+Không gọi API AI mỗi lần học sinh bấm chọn đáp án nếu có thể chấm bằng quy tắc xác định.
+
+Không gửi họ tên, trường, lớp hoặc kết quả cá nhân của học sinh vào yêu cầu AI trừ khi có căn cứ, sự đồng ý và bảo vệ dữ liệu phù hợp; ưu tiên dữ liệu tổng hợp, không định danh.
+
+---
+
+## XII. HỒ SƠ VÀ QUẢN LÝ NHIỀU TRƯỜNG
+
+Web App phải dùng chung được cho nhiều trường tiểu học.
+
+Thiết kế các nhóm dữ liệu:
+- Trường.
+- Lớp.
+- Học sinh.
+- Giáo viên.
+- Nội dung học tập.
+- Trò chơi.
+- Câu hỏi.
+- Nhiệm vụ được giao.
+- Lượt chơi.
+- Tiến độ.
+- Kết quả.
+- Thông tin tác giả.
+
+Có mã định danh riêng cho trường, lớp, học sinh.
+
+Xử lý được:
+- Hai trường trùng tên.
+- Hai học sinh trùng họ tên.
+- Học sinh đổi lớp.
+- Học sinh đổi trường.
+- Giáo viên phụ trách nhiều lớp.
+
+Tài khoản giáo viên cần xác thực và được cấp quyền hợp lệ.
+
+Các vai trò:
+1. Học sinh.
+2. Giáo viên.
+3. Quản trị trường.
+4. Quản trị viên chính của Web App.
+
+Không cho người dùng tự cấp quyền quản trị.
+
+Giáo viên chỉ xem dữ liệu thuộc lớp được phân quyền.
+
+Quản trị trường chỉ xem dữ liệu thuộc trường tương ứng.
+
+Bảo vệ hồ sơ học sinh, giới hạn thông tin thu thập, có cơ chế xóa hoặc điều chỉnh dữ liệu khi có yêu cầu hợp lệ.
+
+Không hiển thị công khai họ tên học sinh kèm điểm số trên bảng xếp hạng toàn quốc.
+
+---
+
+## XIII. BÁO CÁO KẾT QUẢ HỌC TẬP
+
+Tạo khu vực:
+
+**GIÁO VIÊN – QUẢN LÝ VÀ BÁO CÁO KẾT QUẢ**
+
+Có đăng nhập an toàn và phân quyền.
+
+Chức năng:
+- Lọc theo trường.
+- Lọc theo lớp.
+- Lọc theo học sinh.
+- Lọc theo môn.
+- Lọc theo tuần, bài học.
+- Lọc theo thời gian.
+- Xem số lượt chơi.
+- Xem số câu đúng.
+- Xem điểm lần đầu và lần luyện tập.
+- Xem số lần sử dụng gợi ý.
+- Xem trò chơi đã hoàn thành.
+- Xem nội dung học sinh thường sai.
+- Xem tiến bộ theo thời gian.
+- Xuất Excel hoặc CSV.
+- In báo cáo phù hợp.
+
+Có biểu đồ đơn giản:
+- Tiến độ theo môn.
+- Kết quả theo tuần.
+- Tỷ lệ đúng lần đầu.
+- Số lần luyện tập.
+- Tỷ lệ hoàn thành nhiệm vụ.
+
+Tạo tính năng xuất dữ liệu phục vụ đánh giá sáng kiến theo các chỉ số trước và sau khi áp dụng, nhưng không tự tạo số liệu minh chứng giả.
+
+Tất cả kết quả phải lấy từ các lượt chơi thực tế được lưu vào cơ sở dữ liệu.
+
+---
+
+## XIV. THÔNG TIN VÀ ẢNH GIÁO VIÊN TÁC GIẢ
+
+Đây là chức năng bắt buộc.
+
+Tạo khu vực:
+
+**TÁC GIẢ ỨNG DỤNG**
+
+Thông tin ban đầu:
+
+Họ và tên: Võ Thị Hồng Đào.
+
+Đơn vị: Trường Tiểu học Trần Đại Nghĩa.
+
+Địa phương: Hòa Xuân – Đà Nẵng.
+
+Vai trò: Giáo viên thiết kế ý tưởng và phát triển ứng dụng học tập.
+
+Có thể chỉnh sửa thông tin bởi quản trị viên chính sau này.
+
+### Ô tải ảnh tác giả
+
+Tạo chức năng tải ảnh từ thiết bị:
+- JPG.
+- PNG.
+- WebP.
+
+Ban đầu hiển thị ảnh đại diện mặc định.
+
+Sau này giáo viên có thể tải ảnh thật của mình lên.
+
+Chức năng:
+- Chọn ảnh.
+- Xem trước.
+- Cắt ảnh.
+- Điều chỉnh khung ảnh.
+- Lưu.
+- Đổi ảnh.
+- Xóa ảnh.
+
+Giữ nguyên khuôn mặt gốc, không tự ý thay đổi gương mặt bằng AI.
+
+Kiểm tra định dạng, dung lượng và quyền truy cập tệp.
+
+Lưu ảnh vào dịch vụ lưu trữ bền vững phù hợp, không chỉ trong bộ nhớ trình duyệt.
+
+### Vị trí hiển thị
+
+Trang chủ:
+- Ảnh đại diện nhỏ hình tròn.
+- Dòng chữ "Ứng dụng do cô Võ Thị Hồng Đào thiết kế".
+
+Trang giới thiệu:
+- Ảnh chân dung lớn.
+- Họ tên.
+- Trường.
+- Địa phương.
+- Giới thiệu ngắn về mục tiêu ứng dụng.
+
+Chỉ quản trị viên chính được thay ảnh hoặc thông tin tác giả.
+
+Giáo viên ở trường khác được sử dụng Web App nhưng không thể đổi tên tác giả.
+
+Có thể tạo mục riêng cho giáo viên đóng góp học liệu.
+
+---
+
+## XV. PHẦN THƯỞNG VÀ HÀNH TRÌNH KHÁM PHÁ
+
+Tạo cơ chế khích lệ tích cực:
+- Sao thưởng.
+- Huy hiệu.
+- Rương kho báu.
+- Huy chương.
+- Bản đồ hành trình.
+- Mốc hoàn thành chặng.
+- Giấy chứng nhận hoàn thành nhiệm vụ học tập.
+
+Phần thưởng chỉ có tính động viên, không quy đổi thành tiền hoặc tạo cơ chế mua vật phẩm.
+
+Không tạo áp lực so sánh giữa học sinh.
+
+Có thể nhận huy hiệu cho sự cố gắng, tiến bộ và hoàn thành nhiệm vụ, không chỉ cho điểm tuyệt đối.
+
+Cho phép giáo viên hoặc phụ huynh giới hạn thời lượng chơi, khuyến khích nghỉ sau một khoảng thời gian hợp lý.
+
+---
+
+## XVI. YÊU CẦU KỸ THUẬT
+
+Ưu tiên xây dựng bằng:
+
+- React.
+- TypeScript.
+- CSS hiện đại, responsive.
+- Backend Node.js cho chức năng cần máy chủ.
+- Firebase Authentication.
+- Cloud Firestore.
+- Dịch vụ lưu trữ ảnh phù hợp, có kiểm soát truy cập.
+- Các thư viện kéo thả, hoạt ảnh và âm thanh phù hợp.
+
+Yêu cầu:
+1. Tạo mã nguồn thực tế, rõ ràng và có thể bảo trì.
+2. Tách giao diện, logic trò chơi, câu hỏi, chấm điểm và cơ sở dữ liệu.
+3. Có thành phần trò chơi tái sử dụng để dễ mở rộng.
+4. Mỗi trò chơi có cơ chế tương tác riêng.
+5. Hỗ trợ cảm ứng và chuột.
+6. Hiển thị đúng trên màn hình nhỏ.
+7. Có trạng thái tải dữ liệu.
+8. Có thông báo lỗi dễ hiểu.
+9. Có cơ chế thử lại khi mạng mất kết nối.
+10. Tránh mất hoặc ghi trùng kết quả.
+11. Không nhúng khóa bí mật vào frontend.
+12. Bảo vệ quyền truy cập dữ liệu bằng xác thực và quy tắc bảo mật.
+13. Chỉ cho phép quản trị viên được phân quyền tải phông, ảnh tác giả và điều chỉnh cấu hình hệ thống.
+14. Có khả năng triển khai trực tuyến.
+15. Có hướng dẫn sao lưu dữ liệu và xuất mã nguồn.
+16. Có chế độ toàn màn hình trên bảng tương tác.
+17. Không nhúng nội dung không có quyền sử dụng.
+18. Tối ưu để nhiều học sinh truy cập đồng thời.
+
+Ưu tiên triển khai thử nghiệm trên Google AI Studio/Cloud Run. Có thể xuất mã nguồn để triển khai trên dịch vụ khác nếu cấu hình máy chủ và biến môi trường đáp ứng yêu cầu.
+
+Tích hợp Firebase theo khả năng được Google AI Studio hỗ trợ. Nếu cần người dùng phê duyệt hoặc chọn cấu hình, hiển thị hướng dẫn cụ thể.
+
+Đối với các phương thức đăng nhập ngoài Google Sign-In, phải xác minh đã cấu hình và hoạt động trước khi sử dụng.
+
+Nếu chưa cấu hình được cơ sở dữ liệu, chỉ cho phép chế độ thử nghiệm có thông báo rõ ràng. Không được giả vờ đã lưu kết quả trực tuyến.
+
+---
+
+## XVII. HIỆU NĂNG VÀ TÍNH DỄ SỬ DỤNG
+
+- Trang chủ tải nhanh.
+- Không tải cùng lúc toàn bộ hình ảnh và âm thanh của 40 trò chơi.
+- Tải tài nguyên theo từng môn, từng trò chơi.
+- Nén và tối ưu hình ảnh.
+- Không để nhiều hiệu ứng chạy đồng thời.
+- Chữ và nút đủ lớn.
+- Có hỗ trợ bàn phím.
+- Có thể tắt chuyển động mạnh.
+- Không dùng quá nhiều hiệu ứng chớp sáng.
+- Khi trẻ nhấn sai vùng, ứng dụng không bị treo.
+- Khi quay lại trang chủ không làm mất hồ sơ.
+- Khi hoàn thành trò chơi, kết quả được ghi nhận đúng.
+- Hạn chế số thao tác học sinh phải thực hiện.
+
+Giao diện phải đẹp, vui nhộn nhưng ưu tiên giúp học sinh chú ý vào nhiệm vụ học tập.
+
+---
+
+## XVIII. KIỂM THỬ VÀ NGHIỆM THU
+
+Trước khi hoàn thiện, kiểm tra toàn bộ hệ thống.
+
+### Kiểm tra học sinh
+
+- Nhập họ tên, trường, lớp.
+- Đổi người học.
+- Mở Toán.
+- Mở Tiếng Việt.
+- Nghe câu hỏi.
+- Chọn đáp án.
+- Kéo thả.
+- Điền chữ và số.
+- Nhận phản hồi.
+- Thử lại.
+- Hoàn thành nhiệm vụ.
+- Xem sao thưởng.
+- Xem tiến độ.
+
+### Kiểm tra nội dung
+
+- Đúng chương trình lớp 1.
+- Đúng chính tả.
+- Đúng phát âm.
+- Đúng phép tính.
+- Đúng đáp án.
+- Không có câu hỏi trùng lặp quá mức.
+- Có đủ câu hỏi ở phần vần và kiến thức phía sau.
+- Câu hỏi không vượt quá nội dung đã mở khóa.
+
+### Kiểm tra giáo viên
+
+- Đăng nhập.
+- Phân quyền.
+- Chọn trường.
+- Chọn lớp.
+- Tạo và duyệt câu hỏi.
+- Giao bài.
+- Xem kết quả.
+- Xuất Excel.
+- Kiểm tra giới hạn quyền truy cập.
+
+### Kiểm tra tác giả
+
+- Tải ảnh giáo viên.
+- Xem trước.
+- Lưu ảnh.
+- Tải lại trang và kiểm tra ảnh còn.
+- Kiểm tra người không có quyền không thể thay ảnh hoặc thông tin tác giả.
+
+### Kiểm tra kỹ thuật
+
+- Chạy trên máy tính.
+- Chạy trên điện thoại.
+- Chạy trên máy tính bảng.
+- Kiểm tra trình duyệt Chrome, Edge và Safari.
+- Kiểm tra khi kết nối mạng yếu.
+- Kiểm tra phông UTM AVo khi đã tải lên.
+- Kiểm tra lưu và đọc dữ liệu từ Firebase.
+- Kiểm tra nhiều trường, nhiều lớp, học sinh trùng tên.
+- Kiểm tra chống truy cập trái phép.
+- Kiểm tra bảo mật khóa API.
+
+Không tuyên bố hoàn thành khi trò chơi hoặc chức năng chưa được kiểm thử thực tế.
+
+---
+
+## XIX. CÁCH TRIỂN KHAI DỰ ÁN
+
+Vì đây là một ứng dụng lớn, phải triển khai tuần tự, không tạo giao diện giả cho đủ 40 trò.
+
+**GIAI ĐOẠN 1 – XÂY DỰNG NỀN TẢNG**
+
+- Khởi tạo dự án mới.
+- Tạo thiết kế tổng thể.
+- Tạo Ong Vàng.
+- Tạo trang chào mừng.
+- Tạo hồ sơ học sinh.
+- Tạo trang chọn Toán/Tiếng Việt.
+- Tạo giao diện tác giả có ảnh mặc định và chức năng tải ảnh trong trang quản trị.
+- Tạo cấu trúc dữ liệu nội dung học tập.
+- Tạo 6 trò chơi mẫu có thể chơi thực tế.
+
+**GIAI ĐOẠN 2 – HOÀN THIỆN 40 TRÒ CHƠI**
+
+- Phát triển đầy đủ 20 trò Toán.
+- Phát triển đầy đủ 20 trò Tiếng Việt.
+- Tạo ngân hàng bài tập được kiểm duyệt.
+- Ưu tiên nhiều câu hỏi cho phần vần và nội dung sau.
+- Thêm hình ảnh, âm thanh, hiệu ứng.
+- Kiểm tra câu hỏi và đáp án.
+
+**GIAI ĐOẠN 3 – DỮ LIỆU VÀ BÁO CÁO**
+
+- Thiết lập cơ sở dữ liệu trực tuyến.
+- Tạo xác thực giáo viên.
+- Thiết lập phân quyền.
+- Lưu kết quả học sinh.
+- Tạo báo cáo theo trường, lớp, môn.
+- Tạo xuất Excel/CSV.
+
+**GIAI ĐOẠN 4 – AI VÀ QUẢN LÝ HỌC LIỆU**
+
+- Công cụ AI gợi ý câu hỏi cho giáo viên.
+- Giáo viên duyệt nội dung.
+- Thêm, sửa, ẩn câu hỏi.
+- Giao nhiệm vụ học tập.
+- Đề xuất ôn tập theo kết quả.
+
+**GIAI ĐOẠN 5 – KIỂM THỬ VÀ CÔNG BỐ**
+
+- Kiểm thử 40 trò chơi.
+- Kiểm tra hiệu năng.
+- Kiểm tra bảo mật.
+- Kiểm tra dữ liệu trên nhiều thiết bị.
+- Sửa lỗi.
+- Triển khai Web App trực tuyến.
+- Cung cấp hướng dẫn sử dụng và quản trị.
+
+Sau mỗi giai đoạn phải cung cấp:
+- Danh sách chức năng đã hoàn thành.
+- Chức năng còn thiếu.
+- Hướng dẫn chạy thử.
+- Cấu hình cần thiết.
+- Những lỗi còn tồn tại.
+- Hướng triển khai tiếp theo.
+
+Không lặp lại các công việc đã hoàn thành hoặc phá vỡ chức năng đang hoạt động.
+
+---
+
+## XX. YÊU CẦU CUỐI CÙNG
+
+Hãy thực sự lập trình ứng dụng có mã nguồn hoạt động, không chỉ viết bản mô tả ý tưởng.
+
+Web App cần có 40 dạng trò chơi tương tác, nội dung học tập chính xác, phát triển năng lực tự học, hình ảnh 3D sinh động, nhân vật Ong Vàng, phông UTM AVo khi được cung cấp, hồ sơ học sinh nhiều trường, ảnh tác giả, dữ liệu trực tuyến và báo cáo giáo viên.
+
+Tôi muốn sản phẩm có tính thẩm mỹ cao, thân thiện, vui nhộn, dễ sử dụng và đủ khả năng vận hành lâu dài.
+
+Không tự rút gọn thành website chỉ có các thẻ trò chơi hoặc dữ liệu minh họa.
+
+Khi chưa đủ điều kiện hoàn thành toàn bộ, hãy ưu tiên sản phẩm hoạt động đúng, báo cáo rõ phần đã và chưa triển khai, sau đó tiếp tục từng giai đoạn.
+
+**BẮT ĐẦU NGAY GIAI ĐOẠN 1: TẠO MỘT DỰ ÁN WEB APP MỚI HOÀN TOÀN, XÂY DỰNG GIAO DIỆN CHÍNH VÀ 6 TRÒ CHƠI MẪU HOẠT ĐỘNG THỰC TẾ.**

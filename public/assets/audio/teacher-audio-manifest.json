@@ -1,0 +1,22 @@
+{
+  "_description": "Bảng ánh xạ file âm thanh thu âm giọng thật của giáo viên và trạng thái kiểm duyệt phát âm (ưu tiên cao nhất trước mọi giọng đọc tự động TTS). Có thể cập nhật trực tiếp từ mục 'Kiểm tra phát âm' trong Cổng Giáo viên mà không cần sửa mã nguồn.",
+  "_example_words": {
+    "rau": "/assets/audio/words/rau-ngang.webm",
+    "trời": "/assets/audio/words/trowi-huyen.webm",
+    "nồi": "/assets/audio/words/nooi-huyen.webm"
+  },
+  "_example_phonics": {
+    "ă": "/assets/audio/phonics/aw.mp3",
+    "tr": "/assets/audio/phonics/tr.mp3"
+  },
+  "phonics": {},
+  "rhymes": {},
+  "words": {},
+  "statuses": {
+    "word:rau": {
+      "status": "needs_fix",
+      "updatedAt": "2026-11-27T07:00:00.000Z",
+      "updatedBy": "Giáo viên (báo cáo thực tế: đọc nhầm thành dâu)"
+    }
+  }
+}

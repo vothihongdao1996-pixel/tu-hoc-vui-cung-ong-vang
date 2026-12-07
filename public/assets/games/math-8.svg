@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 288" width="480" height="288" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="62%" stop-color="#FFF6DA"/>
+      <stop offset="100%" stop-color="#FFEAB3"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#FFC107" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFC107" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE7B0"/>
+      <stop offset="100%" stop-color="#F7D288"/>
+    </linearGradient>
+    <linearGradient id="woodTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F6E2BE"/>
+    </linearGradient>
+    <linearGradient id="honey3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="55%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#E69500"/>
+    </linearGradient>
+    <linearGradient id="orange3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB26B"/>
+      <stop offset="55%" stop-color="#FF8A34"/>
+      <stop offset="100%" stop-color="#D95D0B"/>
+    </linearGradient>
+    <linearGradient id="sky3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BE0FF"/>
+      <stop offset="55%" stop-color="#4DBBF5"/>
+      <stop offset="100%" stop-color="#1E88C9"/>
+    </linearGradient>
+    <linearGradient id="mint3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7EE8B7"/>
+      <stop offset="55%" stop-color="#45C98A"/>
+      <stop offset="100%" stop-color="#219660"/>
+    </linearGradient>
+    <linearGradient id="teal3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69D6C4"/>
+      <stop offset="55%" stop-color="#26A69A"/>
+      <stop offset="100%" stop-color="#147369"/>
+    </linearGradient>
+    <linearGradient id="lavender3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7C8FF"/>
+      <stop offset="55%" stop-color="#A889F4"/>
+      <stop offset="100%" stop-color="#7957D6"/>
+    </linearGradient>
+    <radialGradient id="appleRed" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF7A7A"/>
+      <stop offset="45%" stop-color="#EE3B3B"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </radialGradient>
+    <radialGradient id="goldSphere" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF2A6"/>
+      <stop offset="50%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </radialGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5C3D0C" flood-opacity="0.16"/>
+    </filter>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1E3A2F" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <!-- Sunlit studio background -->
+  <rect width="480" height="288" fill="url(#bg)"/>
+  <ellipse cx="240" cy="96" rx="220" ry="120" fill="url(#sunGlow)"/>
+  <!-- Soft rounded classroom tabletop -->
+  <path d="M 0 214 Q 240 202 480 214 L 480 288 L 0 288 Z" fill="url(#desk)"/>
+  <path d="M 0 214 Q 240 202 480 214" stroke="#E6B85C" stroke-width="2.5" stroke-opacity="0.45" fill="none"/>
+  <!-- Soft decorative corner sparkles -->
+  <circle cx="46" cy="46" r="6" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="436" cy="52" r="8" fill="#FFFFFF" opacity="0.55"/>
+  
+      <g opacity="1" filter="url(#softShadow)">
+    <ellipse cx="94" cy="123" rx="15.84" ry="4.4" fill="#78350F" opacity="0.16"/>
+    <path d="M 94 80.16 C 69.8 72.9, 66.5 110.3, 89.6 117.12 C 94 118.44, 94 118.44, 98.4 117.12 C 121.5 110.3, 118.2 72.9, 94 80.16 Z" fill="url(#appleRed)"/>
+    <ellipse cx="86.52" cy="91.16" rx="4.84" ry="7.92" transform="rotate(-20 86.52 91.16)" fill="#FFFFFF" opacity="0.38"/>
+    <path d="M 94 80.16 Q 97 69.16 101 67.84" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="103.24" cy="74.44" rx="7.48" ry="3.96" transform="rotate(-24 103.24 74.44)" fill="url(#mint3d)"/>
+  </g>
+      <g opacity="1" filter="url(#softShadow)">
+    <ellipse cx="152" cy="123" rx="15.84" ry="4.4" fill="#78350F" opacity="0.16"/>
+    <path d="M 152 80.16 C 127.8 72.9, 124.5 110.3, 147.6 117.12 C 152 118.44, 152 118.44, 156.4 117.12 C 179.5 110.3, 176.2 72.9, 152 80.16 Z" fill="url(#appleRed)"/>
+    <ellipse cx="144.52" cy="91.16" rx="4.84" ry="7.92" transform="rotate(-20 144.52 91.16)" fill="#FFFFFF" opacity="0.38"/>
+    <path d="M 152 80.16 Q 155 69.16 159 67.84" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="161.24" cy="74.44" rx="7.48" ry="3.96" transform="rotate(-24 161.24 74.44)" fill="url(#mint3d)"/>
+  </g>
+      <g opacity="1" filter="url(#softShadow)">
+    <ellipse cx="210" cy="123" rx="15.84" ry="4.4" fill="#78350F" opacity="0.16"/>
+    <path d="M 210 80.16 C 185.8 72.9, 182.5 110.3, 205.6 117.12 C 210 118.44, 210 118.44, 214.4 117.12 C 237.5 110.3, 234.2 72.9, 210 80.16 Z" fill="url(#appleRed)"/>
+    <ellipse cx="202.52" cy="91.16" rx="4.84" ry="7.92" transform="rotate(-20 202.52 91.16)" fill="#FFFFFF" opacity="0.38"/>
+    <path d="M 210 80.16 Q 213 69.16 217 67.84" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="219.24" cy="74.44" rx="7.48" ry="3.96" transform="rotate(-24 219.24 74.44)" fill="url(#mint3d)"/>
+  </g>
+      <g opacity="0.42" >
+    <ellipse cx="296" cy="123" rx="15.84" ry="4.4" fill="#78350F" opacity="0.16"/>
+    <path d="M 296 80.16 C 271.8 72.9, 268.5 110.3, 291.6 117.12 C 296 118.44, 296 118.44, 300.4 117.12 C 323.5 110.3, 320.2 72.9, 296 80.16 Z" fill="url(#appleRed)"/>
+    <ellipse cx="288.52" cy="91.16" rx="4.84" ry="7.92" transform="rotate(-20 288.52 91.16)" fill="#FFFFFF" opacity="0.38"/>
+    <path d="M 296 80.16 Q 299 69.16 303 67.84" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="305.24" cy="74.44" rx="7.48" ry="3.96" transform="rotate(-24 305.24 74.44)" fill="url(#mint3d)"/>
+  </g>
+      <g opacity="0.42" >
+    <ellipse cx="356" cy="123" rx="15.84" ry="4.4" fill="#78350F" opacity="0.16"/>
+    <path d="M 356 80.16 C 331.8 72.9, 328.5 110.3, 351.6 117.12 C 356 118.44, 356 118.44, 360.4 117.12 C 383.5 110.3, 380.2 72.9, 356 80.16 Z" fill="url(#appleRed)"/>
+    <ellipse cx="348.52" cy="91.16" rx="4.84" ry="7.92" transform="rotate(-20 348.52 91.16)" fill="#FFFFFF" opacity="0.38"/>
+    <path d="M 356 80.16 Q 359 69.16 363 67.84" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="365.24" cy="74.44" rx="7.48" ry="3.96" transform="rotate(-24 365.24 74.44)" fill="url(#mint3d)"/>
+  </g>
+      <rect x="266" y="64" width="122" height="66" rx="16" stroke="#EA580C" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+      <g filter="url(#softShadow)">
+    <rect x="54" y="164" width="68" height="72" rx="16" fill="#1B6FA8"/>
+    <rect x="54" y="158" width="68" height="72" rx="16" fill="url(#sky3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="60" y="162" width="56" height="15.84" rx="10" fill="#FFFFFF" opacity="0.32"/>
+    <text x="88" y="206.92000000000002" text-anchor="middle" font-family="'Nunito', 'Quicksand', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-size="38" font-weight="900" fill="#FFF">5</text>
+    
+  </g>
+      <g filter="url(#softShadow)">
+    <rect x="132" y="172" width="54" height="56" rx="16" fill="#B84C07"/>
+    <rect x="132" y="166" width="54" height="56" rx="16" fill="url(#orange3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="138" y="170" width="42" height="12.32" rx="10" fill="#FFFFFF" opacity="0.32"/>
+    <text x="159" y="206.92000000000002" text-anchor="middle" font-family="'Nunito', 'Quicksand', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-size="38" font-weight="900" fill="#FFF">−</text>
+    
+  </g>
+      <g filter="url(#softShadow)">
+    <rect x="196" y="164" width="68" height="72" rx="16" fill="#C87000"/>
+    <rect x="196" y="158" width="68" height="72" rx="16" fill="url(#honey3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="202" y="162" width="56" height="15.84" rx="10" fill="#FFFFFF" opacity="0.32"/>
+    <text x="230" y="206.92000000000002" text-anchor="middle" font-family="'Nunito', 'Quicksand', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-size="38" font-weight="900" fill="#FFF">2</text>
+    
+  </g>
+      <g filter="url(#softShadow)">
+    <rect x="274" y="172" width="54" height="56" rx="16" fill="#C87000"/>
+    <rect x="274" y="166" width="54" height="56" rx="16" fill="url(#honey3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="280" y="170" width="42" height="12.32" rx="10" fill="#FFFFFF" opacity="0.32"/>
+    <text x="301" y="206.24" text-anchor="middle" font-family="'Nunito', 'Quicksand', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-size="36" font-weight="900" fill="#FFF">=</text>
+    
+  </g>
+      <g filter="url(#softShadow)">
+    <rect x="338" y="164" width="84" height="72" rx="16" fill="#1B7E52"/>
+    <rect x="338" y="158" width="84" height="72" rx="16" fill="url(#mint3d)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+    <rect x="344" y="162" width="72" height="15.84" rx="10" fill="#FFFFFF" opacity="0.32"/>
+    <text x="380" y="207.6" text-anchor="middle" font-family="'Nunito', 'Quicksand', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif" font-size="40" font-weight="900" fill="#FFF">3</text>
+    
+  </g>
+    
+</svg>
